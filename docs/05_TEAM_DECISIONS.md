@@ -1,6 +1,7 @@
 # Acuerdos del equipo y decisiones pendientes
 
-Registro: 2026-10-17. Las decisiones comunicadas por Camilo se distinguen de
+Registro inicial: 2026-10-17; actualización vigente: **2026-11-28**.
+Las decisiones comunicadas por Camilo se distinguen de
 la aprobación conjunta del protocolo por las tres personas. Consumidores:
 investigadores y sus agentes; permite saber qué ejecutar y dónde detenerse.
 
@@ -9,6 +10,41 @@ o «esta propuesta» en los documentos, evitando las etiquetas internas anterior
 Nombre previsto para GitHub: `cortical-contrast-calibration`; publicación
 explícitamente autorizada por Camilo, bloqueada por el guard del entorno.
 La carpeta local conserva su ruta actual.
+
+## Acuerdo para el semillero — 2026-11-28
+
+Camilo aprobó explícitamente: “Apruebo ese alcance documental y el plan de MVP”.
+El alcance presentado comprende revisión científica adversarial, actualización
+de bibliografía/registros y [MVP descriptivo de 24 horas](08_SEMINAR_MVP.md),
+con protocolo completo como continuación, sin crear un cambio de OpenSpec.
+La [revisión actual](review/05_ADVERSARIAL_REVIEW.md) identifica las correcciones
+y sus límites; el dictamen de octubre se conserva como antecedente histórico.
+
+| Tema | Decisión comunicada | Alcance y pendiente |
+|---|---|---|
+| Presentación | Semilleristas y profesores; 10 minutos + 2 de preguntas; rigor y aplicabilidad | Sin límite formal de diapositivas; usar seis más apéndice como propuesta de claridad |
+| Capacidad | Una persona, 4 días × 6 horas, con agentes; los tres preparan exposición | 24 horas del ejecutor incluyen revisión y ensayo, sin suponer programación adicional de los demás |
+| Interlocutor | John Fredy Ochoa Gómez; GNA, línea de neuroimagen | Se busca orientación y reunión de continuidad; ningún contacto, aval ni acceso interno acordado |
+| Secuencia | Primero desarrollar y verificar MVP; después presentar | Cierre técnico día 3; día 4 Canva y ensayo, sin resultados inventados |
+| Entrega actual | Revisión documental y plan de MVP aprobados | No equivale a implementación terminada, reproducción o nueva aprobación estadística de parámetros |
+| Calendario | Presentación el jueves | Fecha exacta supuesta 2026-12-03; jornadas 2026-11-29 a 2026-12-02, pendiente de confirmar |
+| Plantilla | Existe formato en Canva que el equipo puede compartir | No recibido; no se accedió a Canva ni se creó una presentación externa |
+
+Camilo también comunicó que “sí existe aprobación para lo que necesites” al
+preguntar por autorización del equipo. Se registra esa declaración sin inventar
+revisiones o votos de otras personas. La autorización concreta utilizada en esta
+entrega es documental y de planificación descriptiva. La configuración final de
+G1, sus parámetros y la autorización específica del piloto inferencial deben
+quedar vinculadas a una revisión identificable antes de ejecutar ese protocolo;
+no se presume que los valores revisados aquí ya fueron aceptados conjuntamente.
+
+El plan del semillero es una entrega previa; no sustituye el objetivo Θ ni
+comprime el plan completo de tres meses. Su implementación descriptiva es la
+siguiente acción dentro del alcance acordado; cualquier ampliación inferencial
+conserva sus puertas. Estado y evidencia de implementación se registrarán en
+el plan del MVP, sin crear un cambio OpenSpec para esta entrega documental.
+
+## Registro histórico de acuerdos y preparación
 
 ## Acuerdos comunicados por Camilo
 

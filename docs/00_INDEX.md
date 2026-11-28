@@ -1,6 +1,31 @@
 # Índice de revisión y propuesta
 
-Comprobación: 2026-10-11. Destinatarios: Camilo y dos personas revisoras. Objetivo: decidir si una contribución metodológica delimitada es factible, innovadora y defendible para publicación.
+Actualización: **2026-11-28**. Destinatarios: Camilo y dos integrantes del equipo.
+Foco actual: fortalecer la propuesta y planificar una demostración rigurosa
+para semilleristas y profesores, con posible continuidad en neuroimagen/GNA.
+
+## Estado y autorización actuales
+
+- Etapa: revisión de fundamento y especificación del MVP académico. Entrega
+  documental local en rama **docs/adversarial-seminar-mvp**; sin OpenSpec nuevo.
+- Camilo aprobó la revisión documental, bibliografía y plan de MVP de una
+  persona: 4 días × 6 horas, con agentes. Los tres prepararán la exposición.
+  El [registro de decisiones](05_TEAM_DECISIONS.md) preserva el alcance y los
+  pendientes del protocolo inferencial; no se inventan votos individuales.
+- [Revisión adversarial e investigación](review/05_ADVERSARIAL_REVIEW.md):
+  correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
+- [MVP y calendario](08_SEMINAR_MVP.md): construir y verificar auditoría antes
+  de preparar Canva. Presentación de 10 min + 2 de preguntas; fecha supuesta
+  jueves 2026-12-03, pendiente de confirmación exacta. Plantilla no recibida.
+- Siguiente acción: implementar el incremento descriptivo del MVP según su
+  alcance aprobado; no se desarrolló en esta revisión. No ejecutar modelos
+  corticales, armonización o simulaciones por inferencia de este plan documental.
+- Evidencia actual: conteos locales reconciliados; revisión independiente
+  **PASS documental y plan**; cinco DOI y un PMID de la revisión comprobados.
+  Verificación del repositorio: 50 archivos, 106 enlaces locales, cero errores.
+  No acredita implementación, calibración ni contacto con GNA.
+
+## Antecedente de octubre
 
 El comité rechaza el planteamiento inicial. El diseño revisado pasa a propuesta: factibilidad **4/5**, publicabilidad **3/5**, innovación **3/5**, ponderado **3,50/5**. El pase es condicional a controles y piloto; no acredita novedad definitiva ni resultados.
 
@@ -30,5 +55,8 @@ mencionados como rutas se reconstruyen localmente; no forman parte del repo.
 - [Fuentes bibliográficas](../literature/papers.csv) y [datasets](../literature/datasets.csv).
 - [Manifiesto de adquisición](../data/download_manifest.csv).
 
-La revisión asistida por agentes no reemplaza una revisión humana ni garantiza novedad/publicación. Los conteos son observados; las hipótesis y métodos siguen siendo propuestas. La ejecución inferencial queda pendiente de aprobación del diseño por el equipo.
+La revisión asistida por agentes no reemplaza una revisión humana ni garantiza
+novedad/publicación. Los conteos son observados; hipótesis, calibración y métodos
+siguen sin validación ejecutada. Consultar el registro actual de autorización y
+los parámetros pendientes antes de pasar a inferencia.
 

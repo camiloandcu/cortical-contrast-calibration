@@ -4,6 +4,15 @@
 
 **Título de trabajo:** *Cuándo es estimable y cuándo está calibrado un contraste edad × sexo × diagnóstico: evaluación de armonización cortical condicionada al diseño ABIDE I*.
 
+**Revisión adversarial — 2026-11-28:** Camilo aprobó la revisión documental y el
+[MVP descriptivo de 24 horas](08_SEMINAR_MVP.md), dirigido a una presentación
+de 10 minutos y 2 de preguntas. El protocolo inferencial completo se conserva
+como continuación; no se ejecutó ni queda validado por esta revisión. La
+[evaluación actual y su evidencia](review/05_ADVERSARIAL_REVIEW.md) precisan
+estimabilidad, antecedentes y límites de los diagnósticos. Los registros de
+octubre que siguen describen su estado histórico; el alcance autorizado actual
+se consulta en [decisiones](05_TEAM_DECISIONS.md).
+
 **Actualización operativa — 2026-10-17:** los [acuerdos comunicados por Camilo](05_TEAM_DECISIONS.md)
 conservan objetivo, comparadores y sensibilidad condicionada; proponen auditoría
 de covariables antes de congelar elegibilidad. El [plan operativo](06_SCIENTIFIC_DEVELOPMENT_PLAN.md)
@@ -22,6 +31,11 @@ El [comité independiente](review/02_PEER_REVIEW.md) admite **únicamente la pro
 
 El producto científico será un **mapa reproducible diseño → elegibilidad → equivalencia puntual → calibración**, dirigido al analista de datos multicéntricos. Debe permitir decidir entre estimar un contraste con incertidumbre defendible, reducir el objetivo o declararlo no estimable. ABIDE aporta una estructura real de escasez; la simulación aporta verdad conocida; la demostración empírica ilustra sensibilidad.
 
+Este mapa es un objetivo por evaluar: los diagnósticos del diseño no certifican
+calibración. El primer producto será una auditoría de qué comparaciones admite
+ABIDE I bajo supuestos explícitos; la evaluación posterior investigará si esos
+diagnósticos añaden utilidad respecto de recuentos y solapamiento básicos.
+
 No se propone un algoritmo nuevo. Interacciones, ComBat, incertidumbre de dos etapas y desbalance por sexo ya tienen antecedentes. El valor candidato consiste en vincular diagnósticos previos al análisis de efectos con el rendimiento de **un mismo contraste y población**, y comprobar esa relación en condiciones no utilizadas para elegir una regla. La [búsqueda dirigida](../literature/README.md) no demuestra originalidad exclusiva.
 
 | Antecedente primario | Qué evita reclamar la propuesta revisada | Diferencia candidata que debe sobrevivir al piloto |
@@ -31,6 +45,9 @@ No se propone un algoritmo nuevo. Interacciones, ComBat, incertidumbre de dos et
 | [Gardner, 2025](https://onlinelibrary.wiley.com/doi/10.1002/hbm.70197) | Primer estudio de desbalance sexual o preservación de escala | Contraste clínico de media; escala biológica diferencial fuera del núcleo |
 | [Li, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10449015/) y [Nygaard, 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4679072/) | Descubrimiento de dependencia o confianza excesiva de dos etapas | Cuantificación orientada a un contraste cortical y diagnóstico de elegibilidad |
 | [Bayer, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC7614761/) | Primera comparación ABIDE de una frente a dos etapas | Contrastes de media en vez de puntuaciones normativas individuales |
+| [Bridgeford et al., 2025](https://doi.org/10.1162/imag_a_00458) | Primera relación entre solapamiento, confusión y abstención en neuroimagen | Calibración del contraste cortical específico; el antecedente estudia efectos de lote en conectomas |
+
+La conexión con GNA es metodológica: [Jaramillo-Jimenez et al., 2024](https://doi.org/10.1016/j.clinph.2024.09.019), con John-Fredy Ochoa-Gomez como coautor, evalúan ComBat en EEG multicéntrico. Esto documenta un antecedente pertinente del entorno de investigación; no demuestra interés, participación ni aval de GNA para esta propuesta. La posible transferencia de diagnósticos a EEG queda fuera del núcleo ABIDE.
 
 **Motivación biológica F:** [Andrews, 2024](https://www.nature.com/articles/s41380-024-02592-8) estudió edad × sexo × diagnóstico con MRI longitudinales de otra cohorte y procesamiento. Esto justifica la relevancia de la pregunta; ABIDE transversal no replica cambios intraindividuales. Esta propuesta no estudia poda sináptica, pubertad ni mecanismos causales.
 
@@ -76,18 +93,25 @@ La primera fase usa únicamente identificadores/covariables y reglas de integrid
 
 Usar la matriz **conjunta** `W=[X,Z]`: X contiene la media biológica jerárquica descrita en §5; Z contiene los interceptos de sitio parametrizados con una referencia y sin duplicar el intercepto de X. El contraste conjunto `l_W` agrega ceros para los coeficientes de sitio. Examinar X por separado no detectaría confusión con sitio.
 
-1. Codificar factores, centrar/escalar edad y fijar referencia de sitio; construir W sin interceptos redundantes. Exigir rango completo. En el diseño estándar, usar tolerancia relativa de rango `10⁻¹⁰` y comparar `10⁻⁸/10⁻¹²` como sensibilidad numérica; no son umbrales clínicos.
-2. Diagnosticar W estandarizada mediante valores singulares/condición. Si `q_i` es la fila conjunta como vector columna, calcular contribución por persona `h_i = l_W'(W'W)⁻¹q_i`; resumir `h_i²/Σh²` por sitio/grupo. Contraste y coeficientes se transforman coherentemente al estandarizar columnas. Son diagnósticos de diseño bajo pesos unitarios, no garantías con escalas desconocidas.
+1. Codificar factores, centrar/escalar edad y fijar referencia de sitio; construir W sin interceptos redundantes. Registrar rango y comprobar **el contraste**: si N es una base ortonormal del núcleo de W, exigir que `N' l_W` sea numéricamente cero. Equivale a que l_W pertenezca al espacio fila de W; rango completo es suficiente, no necesario. Usar SVD, tolerancia relativa de rango `10⁻¹⁰` y residuo relativo `||N'l_W||/||l_W|| ≤ 10⁻¹⁰`, con sensibilidad `10⁻⁸/10⁻¹²`; no son umbrales clínicos. Registrar por separado restricciones de rango completo del software. [Fundamento: estimability 2.0.0, detalles](https://cran.r-project.org/web/packages/estimability/refman/estimability.html).
+2. Diagnosticar W estandarizada mediante valores singulares/condición; ante deficiencia de rango, registrar condición infinita y espectro no nulo por separado. Para un contraste estimable, calcular `h = (W⁺)'l_W`, donde W⁺ es la pseudoinversa por SVD; coincide con la expresión OLS usual bajo rango completo. Resumir `h_i²/Σh²` por sitio/grupo y registrar también `Σh²`, factor de varianza bajo errores independientes de varianza unitaria. La concentración normalizada no mide por sí sola precisión absoluta. Transformar coherentemente columnas y contraste; no usar inversas explícitas de W'W. Son diagnósticos bajo pesos unitarios, sin garantía para escalas/dependencia desconocidas.
 3. Buscar ventanas contiguas en bins de 2 años usando la distribución agrupada de edades: candidata inicial entre percentiles 10/90 y ventanas interiores. Registrar recuentos de los cuatro grupos y cuántos sitios aportan cada grupo. Preferir la ventana más amplia que cumpla las reglas acordadas; desempatar por menor concentración del contraste. Todo ello precede a los grosores/efectos.
 4. Elegir `a0/a1` como percentiles 25/75 de la edad conjunta **dentro de esa ventana**, redondeados a 0,1 años; exigir separación positiva y cobertura local alrededor de ambos. No fijar 10/16 por conveniencia biológica. Congelar filas, pesos, edades, base y reglas para la inferencia condicionada.
 
 **Pendiente de acuerdo G3:** los mínimos de recuento local, máximo de condición y concentración aceptable se elegirán antes de resultados. En vez de declarar «cinco personas por celda es suficiente», comparar una grilla finita propuesta: recuento por grupo/bin `3/5/10`, condición `10²/10³/10⁴` y máxima concentración por sitio `0,25/0,50`. Son candidatos de ingeniería estadística, no avales de precisión ni reglas aprobadas. El equipo escogerá una configuración principal antes del piloto y evaluará sensibilidad; si ninguna preserva información suficiente, no forzar elegibilidad empírica.
 
-El diseño observado de simulación puede mantenerse como escenario de **escasez**, aunque una regla lo declare inelegible: esa decisión es un resultado a evaluar, no motivo para borrar escenarios difíciles. Si la matriz no tiene rango, registrar «no estimable», sin fabricar un intervalo. Diferenciar elegibilidad algebraica, soporte de predicciones y precisión; un criterio no sustituye a otro.
+El diseño observado de simulación puede mantenerse como escenario de **escasez**, aunque una regla lo declare inelegible: esa decisión es un resultado a evaluar, no motivo para borrar escenarios difíciles. Si l_W no pertenece al espacio fila de W, registrar «contraste no estimable bajo el modelo», sin fabricar un intervalo. Si solo falla una exigencia del paquete, registrar «implementación no admisible». Distinguir estimabilidad algebraica, soporte de predicciones, precisión y calibración; ningún criterio sustituye a los demás. Un intervalo puede fallar bajo curvatura o errores distintos aunque W y sus diagnósticos no cambien.
 
 **Lotes unitarios:** no estimar una varianza propia con una persona ni inventar escala. Para cualquier diseño con `n_j < 2`, el núcleo común excluye ese lote para **todos** los métodos y redefine población/pesos; se documenta la exclusión y se vuelve a auditar soporte. El filtro ilustrativo deja STANFORD con una fila. No fusionar centros por conveniencia. La matriz de fallos conservará el diseño original como antecedente.
 
 Una regla optimizada usando rendimiento simulado se considera **desarrollada**, no validada. Separar escenarios/semillas de desarrollo y evaluación; congelarla antes de abrir los resultados reservados. El banco de evaluación deberá incluir distinta correlación y curvatura/heterogeneidad, no solo nuevas semillas del mismo generador. Si no generaliza, entregar diagnósticos continuos y abstenerse de recomendar un umbral universal.
+
+Las 16 celdas actuales no constituyen una validación de un predictor general:
+varias comparten W. Para reivindicar una regla predictiva, será necesaria una
+enmienda previa que varíe diseños y reserve familias de diseño, compare con
+diagnósticos básicos y defina su error de clasificación. El estudio actual puede
+estimar rendimiento condicionado a sus escenarios; no establece suficiencia
+universal de recuentos, condición o concentración.
 
 ## 5. Modelos y comparadores centrales
 
@@ -108,6 +132,15 @@ Codificar `S=1` femenino y `D=1` ASD. Con edad lineal, `Θ = βASD·(a1−a0)/es
 | O | Solo simulación: ajuste de una etapa con varianzas técnicas conocidas | Oráculo diagnóstico de precisión/calibración, nunca reemplazo de E1 aplicable |
 
 `Z` representa interceptos de los sitios observados, parametrizados de forma identificable. E1 admite heteroscedasticidad técnica y no es un rival homocedástico artificialmente débil. GLS debe estimar escalas, con límites positivos y criterio de convergencia predeclarados; si falla en lotes pequeños, cuenta como fallo. El oráculo muestra cuánto se pierde por estimar esas escalas y no se presenta como disponible en ABIDE.
+
+El control aditivo incluirá inferencia conjunta OLS correctamente calculada,
+además de la identidad puntual. Antes de un reclamo de mejora inferencial,
+justificar la aplicabilidad de ComBat+Cor de
+[Li et al., publicación electrónica 2021 / volumen 2023](https://doi.org/10.1093/biostatistics/kxab039), o evaluar ese
+referente cuando sea compatible. Su corrección de correlación inducida entre
+personas no equivale a E1 con escalas de sitio. Procede de expresión génica;
+no se presume transferencia directa al contraste cortical. No ampliar los
+comparadores del MVP ni anticipar que una etapa siempre será superior.
 
 H0/H1 eliminan/corrigen el término de lote y ajustan `X` a la salida; E1 lo ajusta conjuntamente. La diferencia intencionada es tratamiento del lote/media protegida, no cambiar el modelo biológico final. Mantener las **68 regiones** en la estimación EB, aunque se evalúen pocos contrastes principales: armonizar solo tres regiones no reproduce ese EB.
 
@@ -176,7 +209,7 @@ Se evaluarán contrastes predefinidos, no búsquedas de regiones. Cobertura 95 %
 
 Aplicar protocolo de elegibilidad sin inspeccionar efectos; usar exactamente las mismas filas, X, edades, pesos y 68 características entre E1/H0/H1. Presentar estimaciones/diferencias e intervalos, sensibilidad a la selección anatómica ilustrativa, mapa de extrapolación y concentración por sitio. Cambios de población se presentan como análisis distintos, no como sesgo estimado. Dejar un centro fuera y volver a ajustar es sensibilidad a influencia; no es validación en escáneres nuevos.
 
-Si Θ no tiene rango/soporte defendible o precisión, **omitir su interpretación empírica**. La alternativa secundaria es `C̄_r = Σ_k v_k C_r(a_k)` sobre una grilla común dentro del soporte, con pesos `v_k` de la distribución conjunta de edades fijados antes de efectos; también debe superar elegibilidad. No cambiarlo después para rescatar significancia. Si tampoco es viable, entregar solo auditoría empírica y benchmark simulado.
+Si Θ no es estimable bajo el modelo, carece de soporte defendible o resulta impreciso, **omitir su interpretación empírica**. La alternativa secundaria es `C̄_r = Σ_k v_k C_r(a_k)` sobre una grilla común dentro del soporte, con pesos `v_k` de la distribución conjunta de edades fijados antes de efectos; también debe superar elegibilidad. No cambiarlo después para rescatar significancia. Si tampoco es viable, entregar solo auditoría empírica y benchmark simulado.
 
 | Resultado posible | Interpretación y decisión |
 |---|---|
@@ -195,7 +228,7 @@ No se conoce tiempo/RAM, potencia empírica ni estabilidad del software. La tabl
 |---|---|---|
 | G1: acuerdo del equipo | Contraste/pesos/edad, matriz de escenarios, reglas y presupuesto registrados | Aprobación explícita antes de instalar/ajustar/simular investigación |
 | G2: competidor decisivo | [Texto/suplemento Reynolds inspeccionados](review/04_COMPETITOR_VERIFICATION.md); mantener comparación de la misma decisión frente a antecedentes | Esta inspección no identificó el mismo aporte conjunto; si otro antecedente lo cubre, reevaluar innovación y parar propuesta de artículo |
-| G3: elegibilidad | Ficha de diseño y regla congelada; explícito objetivo tras excluir lotes unitarios | Sin rango, no estimar; sin soporte, limitar/omitir rama empírica |
+| G3: elegibilidad | Ficha de diseño, prueba de l_W y regla congelada; objetivo tras excluir lotes unitarios | Contraste no estimable: no estimar; soporte insuficiente: limitar rama empírica; restricciones de software aparte |
 | G4/G5: controles/implementación | Identidad OLS, matrices protegidas y recuperación de contrastes; versiones y fallos | Diferencia inexplicada o fórmula no funcional: reparar/reducir antes de continuar |
 | G6: coste piloto | Tiempo/RAM medidos y proyección para 16 celdas, R/B | Reducir escenarios opcionales/contrastes evaluados; no alterar EB submuestreando ROIs |
 | G7: precisión | Plan R/B y reporte de incertidumbre MC, incluidos fallos | Si no permite distinguir calibración, ampliar dentro de presupuesto o declarar inconcluso |
