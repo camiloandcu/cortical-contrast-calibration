@@ -131,6 +131,38 @@ con archivos bilaterales y 1.027 con 68 medidas completas positivas/finitas.
 El filtro anatómico ilustrativo deja 773; no certifica superficies FreeSurfer.
 Los conteos y el soporte son descriptivos, no resultados inferenciales.
 
+## Ejecutar el MVP descriptivo
+
+La [especificación del MVP](docs/08_SEMINAR_MVP.md) describe las poblaciones,
+reglas de soporte y criterios de aceptación. Reconstruir primero el derivado
+bilateral con los pasos anteriores. Para el MVP usar Python 3.12 o posterior
+dentro de un entorno virtual. La ejecución de referencia se verificó con
+Python 3.13.14. Desde la raíz del repositorio, con el entorno activado:
+
+```bash
+python -m pip install -r requirements-seminar-mvp.txt
+python -m unittest discover -s tests -q
+python scripts/build_seminar_mvp.py \
+  --input data/derived/abide1_freesurfer_thickness.csv \
+  --output data/derived/seminar_mvp
+```
+
+Abrir `data/derived/seminar_mvp/report.html` en el navegador. El directorio
+también contiene siete CSV de datos agregados, tres figuras en PNG y SVG y
+`summary.json` con la configuración, el SHA-256 de la entrada y las huellas
+de las salidas. Los campos vacíos de sitio, sexo, diagnóstico o bin de edad
+en los CSV representan su categoría faltante. Una fila con `n=0` representa
+un recuento cero. Los estados y las exclusiones de la matriz se registran en
+`summary.json`. El directorio `data/derived/` se conserva localmente.
+
+Para una segunda ejecución, elegir otra ruta que todavía no exista, como
+`data/derived/seminar_mvp_reproduction`. Comparar la huella de entrada, los
+CSV, las configuraciones y los diagnósticos de ambos `summary.json`. El HTML
+incluye la fecha UTC y las versiones. Las figuras pueden cambiar de bytes
+según la plataforma de renderizado. La auditoría describe covariables y
+estimabilidad bajo el modelo compartido. Los intervalos y la calibración
+pertenecen al protocolo inferencial.
+
 ## Reutilización y atribución
 
 Las referencias y condiciones de terceros se conservan en el índice y la guía
