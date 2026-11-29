@@ -88,6 +88,42 @@ covariables. Ajustes sobre grosor, instalación de implementaciones de
 investigación, calibración del generador y simulaciones siguen sujetos a G1
 y al plan de ejecución aprobado.
 
+## Preparación de G1 tras el MVP 3
+
+Camilo autorizó continuar el trabajo descriptivo y preparar el protocolo
+para revisión, con publicación de cambios verificados en `main`. El estado
+de partida local y remoto se verificó en `0d2d85a`. La
+[ficha de G1](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#ficha-de-g1-para-revisión-conjunta)
+ordena los MVP restantes, identifica las condiciones del piloto y la reserva,
+y documenta los parámetros propuestos y las decisiones que faltan.
+El borrador para revisión está en `2bf5b6c`.
+
+**Evidencia local.** Se reprodujeron los 28 archivos de los tres MVP byte a byte
+con los comandos del [README](../README.md#ejecutar-el-mvp-descriptivo) y una
+carpeta de salida nueva. Pasaron 15 pruebas y el verificador de datos confirmó
+las 2.077 huellas del manifiesto. En `summary.json` del MVP 3, las entradas
+de `comparisons` sin `removed_site` permiten recalcular los mínimos de
+`linear.support`, `linear.diagnostics[0].condition` y `linear.peak_share`.
+Las 60 entradas con retirada reproducen los vacíos y la estabilidad de ambas
+bases. También se comprobó que la razón de los factores de varianza lineales
+corto/amplio en la cohorte completa coincide con `(3,8/8,4)²`. La
+reproducción por otro integrante sigue pendiente.
+
+La revisión crítica independiente verificó los diagnósticos agregados y la
+verdad del contraste corto. El borrador incorpora sus observaciones sobre
+mantener las perturbaciones técnicas en la comparación pareada de D, explicar
+el alcance de los cambios propuestos y precisar el criterio de cobertura y el
+coste de escenarios fuera del piloto.
+
+**Decisión pendiente.** Las tres personas deben aprobar explícitamente G1
+y el mismo plan, con el alcance del piloto. Queda por acordar la elegibilidad,
+los contrastes/verdades de cada diseño, las celdas reservadas y sus semillas,
+la especificación de comparadores e inferencia, las tolerancias y el presupuesto
+efectivo. La [ficha](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#decisiones-que-deben-constar-en-la-aprobación)
+indica qué evidencia o parámetro debe revisar el equipo para cada decisión.
+La siguiente acción es la revisión conjunta del borrador. SD3 queda sujeto
+a ese acuerdo y la rama empírica conserva alcance descriptivo.
+
 ## Registro histórico de acuerdos y preparación
 
 ## Acuerdos comunicados por Camilo

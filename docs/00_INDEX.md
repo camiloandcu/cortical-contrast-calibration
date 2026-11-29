@@ -1,7 +1,7 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: decisión técnica de G1 tras la auditoría de la forma de la edad.
+Foco actual: preparación de G1 para revisión conjunta tras el MVP 3.
 
 ## Estado y autorización actuales
 
@@ -11,13 +11,17 @@ Foco actual: decisión técnica de G1 tras la auditoría de la forma de la edad.
 - La [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
   recomienda pasar a revisión conjunta. La autorización inferencial sigue
   pendiente del acuerdo de los tres integrantes.
-- Evidencia, archivos y reproducción en el [README](../README.md#ejecutar-el-mvp-de-forma-de-la-edad).
+- El [plan científico](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#secuencia-y-aceptación)
+  ordena los MVP 4–9. La [ficha de G1](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#ficha-de-g1-para-revisión-conjunta)
+  reúne las decisiones para aprobar el protocolo y el alcance del piloto.
+- La [verificación local](05_TEAM_DECISIONS.md#preparación-de-g1-tras-el-mvp-3)
+  reprodujo los 28 archivos de los tres MVP y confirmó las 2.077 huellas.
   La [revisión adversarial](review/05_ADVERSARIAL_REVIEW.md#utilidad-científica-del-contraste-de-135-a-173-años)
   recomienda conservar el contraste corto como sensibilidad metodológica.
-- El primer MVP está en `origin/main`. Queda pendiente publicar los MVP 2 y 3.
-  La sesión de Codex bloqueó el push a `main` con la regla de inicio.
-- Siguiente acción. Reproducción por otro integrante y revisión conjunta del
-  plan de ejecución, los escenarios de sensibilidad y los parámetros de G1.
+- Los tres MVP descriptivos y el dictamen previo constan en `origin/main`
+  desde `0d2d85a`.
+- Siguiente acción. Reproducción por otro integrante y revisión explícita
+  de G1 y del mismo plan por las tres personas. SD3 requiere ese acuerdo.
 
 ## Modo de entrega
 
