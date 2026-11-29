@@ -1,16 +1,16 @@
 # Índice de revisión y propuesta
 
-Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: preparación de G1 para revisión conjunta tras el MVP 3.
+Actualización: **2026-11-29**. Destinatarios: Eilen, Camilo y Natalia.
+Foco actual: fijar la configuración ejecutable de G1 tras aprobar el plan.
 
 ## Estado y autorización actuales
 
 - Etapa: tres MVP descriptivos implementados. El
   [MVP de forma de la edad](10_AGE_BASIS_MVP.md) complementa los MVP de
   [soporte](08_SEMINAR_MVP.md) y [robustez por sitio](09_DESIGN_ROBUSTNESS_MVP.md).
-- La [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
-  recomienda pasar a revisión conjunta. La autorización inferencial sigue
-  pendiente del acuerdo de los tres integrantes.
+- Eilen, Camilo y Natalia aprobaron G1, el plan `2bf5b6c` y el piloto
+  condicionado a los controles, según la [comunicación conjunta](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta).
+  Falta fijar los valores que el plan dejó abiertos antes de comenzar SD3.
 - El [plan científico](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#secuencia-y-aceptación)
   ordena los MVP 4–9. La [ficha de G1](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#ficha-de-g1-para-revisión-conjunta)
   reúne las decisiones para aprobar el protocolo y el alcance del piloto.
@@ -20,8 +20,9 @@ Foco actual: preparación de G1 para revisión conjunta tras el MVP 3.
   recomienda conservar el contraste corto como sensibilidad metodológica.
 - Los tres MVP descriptivos y el dictamen previo constan en `origin/main`
   desde `0d2d85a`.
-- Siguiente acción. Reproducción por otro integrante y revisión explícita
-  de G1 y del mismo plan por las tres personas. SD3 requiere ese acuerdo.
+- Siguiente acción. Confirmar la [configuración candidata](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#configuración-candidata-para-cerrar-g1)
+  para comenzar SD3. La reproducción descriptiva por otro integrante sigue
+  pendiente. La evaluación conserva el requisito de congelar R/B en SD5.
 
 ## Modo de entrega
 

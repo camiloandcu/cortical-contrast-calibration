@@ -115,14 +115,14 @@ mantener las perturbaciones técnicas en la comparación pareada de D, explicar
 el alcance de los cambios propuestos y precisar el criterio de cobertura y el
 coste de escenarios fuera del piloto.
 
-**Decisión pendiente.** Las tres personas deben aprobar explícitamente G1
+**Pendiente al preparar el borrador.** Las tres personas debían aprobar explícitamente G1
 y el mismo plan, con el alcance del piloto. Queda por acordar la elegibilidad,
 los contrastes/verdades de cada diseño, las celdas reservadas y sus semillas,
 la especificación de comparadores e inferencia, las tolerancias y el presupuesto
 efectivo. La [ficha](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#decisiones-que-deben-constar-en-la-aprobación)
 indica qué evidencia o parámetro debe revisar el equipo para cada decisión.
-La siguiente acción es la revisión conjunta del borrador. SD3 queda sujeto
-a ese acuerdo y la rama empírica conserva alcance descriptivo.
+El [registro conjunto](#registro-de-revisión-conjunta) recoge la aprobación
+comunicada después de preparar el borrador y el estado de la configuración.
 
 ## Registro histórico de acuerdos y preparación
 
@@ -146,7 +146,7 @@ a ese acuerdo y la rama empírica conserva alcance descriptivo.
 
 | Decisión | Propuesta y beneficio | Criterio para cerrarla |
 |---|---|---|
-| G1: autorización científica | Aprobar primero plan y configuración; evita expandir alcance durante ejecución | Tres revisiones y acuerdo explícito con fecha/commit, incluyendo autorización del piloto |
+| G1: plan y configuración | El equipo aprobó el plan y el alcance. Falta fijar en una revisión los parámetros que el borrador dejó abiertos. | [Registro conjunto](#registro-de-revisión-conjunta) y [configuración candidata](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#configuración-candidata-para-cerrar-g1) |
 | Regla de elegibilidad | Comparar grilla de §4 sin resultados; elegir después una principal | Tabla de soporte, población, edades, pesos y límites congelados |
 | Software y versiones | Prueba acotada de una implementación inspeccionable para ambos ComBat | Matrices protegidas verificadas, versión/commit y entorno registrados |
 | Generación y evaluación reservada | Congelar las 16 celdas, parámetros adversarios y separación desarrollo/evaluación | Configuración revisada antes de generar resultados |
@@ -158,14 +158,25 @@ a ese acuerdo y la rama empírica conserva alcance descriptivo.
 
 ## Registro de revisión conjunta
 
-No inventar nombres, votos ni aprobaciones. Cada integrante deja constancia de su revisión por el medio acordado.
-El acuerdo se resume aquí con fecha y commit.
+**2026-11-29.** Camilo comunicó que Eilen, Camilo y Natalia aprueban G1,
+el plan de ejecución de `2bf5b6c`, todo el piloto y las etapas posteriores
+previstas en ese plan. El acuerdo se registra como comunicación conjunta de
+Camilo. Se mantienen las condiciones de avance del plan: controles de SD3
+antes del piloto y congelación de R/B con evidencia de coste y precisión en
+SD5 antes de abrir la evaluación. Los valores que `2bf5b6c` dejó abiertos
+requieren constancia en la configuración ejecutable.
+
+La configuración candidata está en `5a349d4`. Incorpora la revisión
+independiente de la regla de soporte, los estados de fallo de E1, la
+generación bootstrap, las semillas y el presupuesto acumulado del piloto.
+Pasaron los verificadores del repositorio y los datos y las 15 pruebas
+descriptivas. El equipo debe confirmar estos valores para comenzar SD3.
 
 | Integrante | Revisión del plan científico | Aprobación del piloto |
 |---|---|---|
-| Camilo | Acuerdos anteriores; plan operativo pendiente de revisión | Pendiente |
-| Investigador/a 2 | Pendiente | Pendiente |
-| Investigador/a 3 | Pendiente | Pendiente |
+| Eilen | Aprobado según la comunicación conjunta | Aprobado con las condiciones del plan |
+| Camilo | Aprobado en la comunicación conjunta | Aprobado con las condiciones del plan |
+| Natalia | Aprobado según la comunicación conjunta | Aprobado con las condiciones del plan |
 
 ## Preparación del repositorio
 
