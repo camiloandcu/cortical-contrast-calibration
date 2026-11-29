@@ -74,14 +74,15 @@ Se conserva el requisito de revisión explícita por los tres integrantes.
 | Forma de la edad | Usar base lineal en el núcleo y la base cuadrática jerárquica como sensibilidad ante mala especificación. El MVP verifica propiedades de la matriz; la cobertura de ambas bases queda para la evaluación. |
 | Contraste corto | Llevar 13,5 y 17,3 años a discusión como pregunta distinta. Para este par, preferir la cohorte completa como primera candidata a evaluar. Mantener P20–P80 como sensibilidad de población, con las mismas edades si se comparan ambas directamente. El bloque D del benchmark debe congelar su objetivo propio antes de ejecutar. |
 | Rama empírica | Mantenerla descriptiva hasta acordar la relevancia de 3,8 años y una regla de elegibilidad. La ventana sigue sin cumplir el mínimo del MVP 2. Para el contraste amplio, una retirada vacía una celda agrupada. |
-| Comparadores y regiones | Mantener E1, H0 y H1 con 68 regiones en armonización EB. Evaluar primero los tres contrastes regionales preespecificados en §8. Fijar e inspeccionar matrices protegidas y comparadores antes del piloto. |
+| Comparadores y regiones | Mantener E1, H0 y H1 con 68 regiones en armonización EB. Evaluar primero los tres contrastes regionales preespecificados en §8. Acordar especificación y criterios de verificación en G1. Inspeccionar las matrices protegidas y verificar la implementación en SD3, antes del piloto. |
 | Piloto y evaluación | Conservar R=30 por cada una de las cuatro primeras celdas observadas de A para verificar estabilidad y coste local. Mantener el presupuesto actual de USD 0. Confirmar B técnico, tope de cómputo, grilla reservada y tolerancias antes de autorizar ejecución y congelar R/B de evaluación después del piloto. |
 
 Para cerrar G1, registrar la revisión de los tres integrantes contra una misma
 revisión del plan. Queda por acordar la relevancia científica del contraste
 corto, la regla de elegibilidad, el bloque D y sus edades/pesos, las condiciones
-reservadas, la implementación inspeccionable, los criterios de inferencia y el
-presupuesto efectivo. La autorización del MVP 3 permite la auditoría de
+reservadas, los criterios de verificación e inferencia y el presupuesto
+efectivo. G3 verifica la elegibilidad con la regla acordada en G1. La
+autorización del MVP 3 permite la auditoría de
 covariables. Ajustes sobre grosor, instalación de implementaciones de
 investigación, calibración del generador y simulaciones siguen sujetos a G1
 y al plan de ejecución aprobado.

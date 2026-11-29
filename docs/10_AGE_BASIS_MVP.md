@@ -61,10 +61,27 @@ soporte agrupado en las ocho celdas tras cada retirada. En el control amplio,
 retirar CALTECH deja una celda agrupada vacía.
 
 Para la misma comparación corta, el factor de la ventana es 15,15 veces el de
-la cohorte completa con la base lineal y 10,60 veces con la cuadrática. La
-menor razón cuadrática/lineal dentro de la ventana describe su sensibilidad
+la cohorte completa con la base lineal y 10,60 veces con la cuadrática.
+Para ese par de edades, los recuentos de las ocho celdas y los sitios que
+aportan a cada una coinciden entre poblaciones al comparar la misma retirada,
+incluido el diseño sin retiradas. La menor razón cuadrática/lineal dentro de la ventana describe su sensibilidad
 relativa a añadir curvatura. Los niveles absolutos dependen de las filas
 disponibles. Los factores no miden precisión empírica.
 
 La [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
 registra la recomendación y los pendientes de aprobación.
+
+## Verificación
+
+Pasaron 15 pruebas automatizadas. Una revisión estadística independiente
+reconstruyó los 63 pares con monomios por grupo, una referencia de sitio
+alternativa y factorización QR. Coincidieron soporte, estimabilidad y
+concentración y, con una diferencia absoluta máxima inferior a 10⁻¹⁵,
+los 126 factores de varianza. La revisión científica verificó la
+coherencia de G1, G3 y SD3 en el registro de decisiones.
+
+Un clon limpio reconstruyó el derivado y reprodujo los 28 archivos de los
+tres MVP byte a byte. El verificador local confirmó las 2.077 huellas
+del manifiesto. La reproducción por otro integrante queda pendiente.
+
+Reglas en `f483468`, código en `f3c2f9b` y `79c2988` y pruebas en `cdc5e7e`.
