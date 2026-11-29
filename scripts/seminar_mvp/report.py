@@ -38,10 +38,13 @@ def table(headers, rows):
     return f"<table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def figure(output, name, alt, caption):
+def figure(output, name, alt, caption, min_width=0):
     encoded = b64encode((output / f"{name}.svg").read_bytes()).decode("ascii")
-    return (f'<figure><img src="data:image/svg+xml;base64,{encoded}" alt="{escape(alt, quote=True)}">'
-            f"<figcaption>{escape(caption)}</figcaption></figure>")
+    img = f'<img src="data:image/svg+xml;base64,{encoded}" alt="{escape(alt, quote=True)}">'
+    if min_width:
+        img = (f'<div class="scroll" tabindex="0" role="region" aria-label="{escape(alt, quote=True)}">'
+               f'<div style="min-width:{min_width}px">{img}</div></div>')
+    return f"<figure>{img}<figcaption>{escape(caption)}</figcaption></figure>"
 
 
 def show(value):
@@ -135,12 +138,12 @@ con las personas que ya tienen archivos de ambos hemisferios.</p>
 </div>
 {figure(output, "participant_flow", "Recuentos por población, detallados en la tabla anterior.", "Fuente: flow.csv.")}
 <h2>Soporte observado</h2>
-<p>Una celda vacía indica falta de observaciones en ese sitio y grupo. Los bins
+<p>El mapa por sitio imprime los ceros y el mapa por edad los muestra en gris. Los bins
 de edad son de dos años, con límite inferior incluido y superior excluido.
 Las dos figuras muestran los cuatro grupos con códigos observados. Los casos
 sin grupo o edad se detallan en las tablas de salida.</p>
-{figure(output, "site_groups", "Mapa de conteos por sitio y grupo con ceros explícitos.", "Fuente: site_groups.csv, población de 68 regiones válidas.")}
-{figure(output, "age_support", "Mapas por grupo con una fila agrupada y una fila por sitio.", "Fuente: age_bins.csv, población de 68 regiones válidas con edades observadas.")}
+{figure(output, "site_groups", "Mapa de conteos por sitio y grupo con ceros explícitos.", "Fuente: site_groups.csv, población de 68 regiones válidas.", 650)}
+{figure(output, "age_support", "Mapas por grupo con una fila agrupada y una fila por sitio.", "Fuente: age_bins.csv, población de 68 regiones válidas con edades observadas.", 940)}
 <h2>Diagnóstico del contraste</h2>
 <p>El diagnóstico usa edad lineal centrada y escalada, interacciones jerárquicas,
 interceptos de sitio y las filas con las cuatro covariables observadas.

@@ -150,8 +150,10 @@ python scripts/build_seminar_mvp.py \
 Abrir `data/derived/seminar_mvp/report.html` en el navegador. El directorio
 también contiene siete CSV de datos agregados, tres figuras en PNG y SVG y
 `summary.json` con la configuración, el SHA-256 de la entrada y las huellas
-de las salidas. Los campos vacíos de sitio, sexo, diagnóstico o bin de edad
-en los CSV representan su categoría faltante. Una fila con `n=0` representa
+de las salidas. En `site_groups.csv` y `age_bins.csv`, los campos vacíos de
+sitio, sexo, diagnóstico o bin de edad representan categorías faltantes. En
+las tablas de soporte y concentración, un campo vacío también puede indicar
+que la dimensión no aplica al alcance de la fila. Una fila con `n=0` representa
 un recuento cero. Los estados y las exclusiones de la matriz se registran en
 `summary.json`. El directorio `data/derived/` se conserva localmente.
 

@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import FuncNorm
+from matplotlib.colors import FuncNorm, LinearSegmentedColormap
 
 from .cohorts import GROUP_LABELS, GROUPS
 
@@ -50,8 +50,11 @@ def site_figure(site_counts, output):
     figure, axis = plt.subplots(figsize=(8, 1.8 + len(sites) * .27), layout="constrained")
     image = axis.imshow(values, aspect="auto", cmap="Blues", vmin=0, vmax=max(1, int(values.max())))
     for (y, x), n in np.ndenumerate(values):
+        rgb = np.array(image.cmap(image.norm(n))[:3])
+        linear = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+        luminance = linear @ np.array([.2126, .7152, .0722])
         axis.text(x, y, n, ha="center", va="center", fontsize=8,
-                  color="white" if image.norm(n) > .55 else "#152735")
+                  color="black" if luminance >= .179 else "white")
     axis.set_xticks(range(len(GROUPS)), GROUP_LABELS, rotation=15, ha="right")
     axis.set_yticks(range(len(sites)), [site or "Sitio faltante" for site in sites])
     axis.set_title("Sitio × grupo · completas con 68 regiones válidas")
@@ -71,10 +74,14 @@ def age_figure(age_counts, bins, output):
         for group in GROUPS:
             local = np.array([[table[site, group, lower] for lower in bins] for site in sites])
             arrays.append(np.vstack([local.sum(axis=0), local]))
-        maximum = max(1, max(int(values.max()) for values in arrays))
-        norm = FuncNorm((np.log1p, np.expm1), vmin=0, vmax=maximum)
+        maximum = max(2, max(int(values.max()) for values in arrays))
+        norm = FuncNorm((np.log1p, np.expm1), vmin=1, vmax=maximum)
+        blue = plt.get_cmap("Blues")(np.linspace(.34, 1, 128))
+        palette = LinearSegmentedColormap.from_list("positive_counts", blue)
+        palette.set_bad("#eeeae3")
         for axis, title, values in zip(axes.flat, GROUP_LABELS, arrays):
-            image = axis.imshow(values, aspect="auto", cmap="Blues", norm=norm)
+            positive = np.ma.masked_equal(values, 0)
+            image = axis.imshow(positive, aspect="auto", cmap=palette, norm=norm)
             axis.axhline(.5, color="#566270", linewidth=.8)
             axis.set_title(title)
             axis.set_yticks(range(len(sites) + 1), ["Agrupado", *[s or "Sitio faltante" for s in sites]],
@@ -83,14 +90,15 @@ def age_figure(age_counts, bins, output):
             axis.set_xticks(range(0, len(bins), tick_step), bins[::tick_step], fontsize=8)
         colorbar = figure.colorbar(image, ax=axes, pad=.02, shrink=.7)
         colorbar.set_label("Personas por bin · escala log(1 + n)")
-        colorbar.set_ticks([n for n in (0, 1, 2, 5, 10, 20, 50, 100, 200) if n <= maximum])
+        colorbar.set_ticks([n for n in (1, 2, 5, 10, 20, 50, 100, 200) if n <= maximum])
     else:
         for axis, title in zip(axes.flat, GROUP_LABELS):
             axis.set_title(title)
             axis.text(.5, .5, "Sin edades observadas", ha="center", transform=axis.transAxes)
             axis.set_axis_off()
     figure.supxlabel("Edad al comienzo del bin de 2 años")
-    figure.suptitle("Distribución agrupada y por sitio · completas con 68 regiones válidas")
+    figure.suptitle("Distribución agrupada y por sitio · completas con 68 regiones válidas\n"
+                    "Las celdas grises representan cero observaciones")
     save(figure, output, "age_support")
 
 
