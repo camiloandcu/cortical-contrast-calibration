@@ -66,3 +66,39 @@ La verificación debe reproducir las dos configuraciones de referencia,
 comprobar que cambiar los sitios conserva las edades, y usar un caso
 sintético donde la retirada pierda estimabilidad y otro donde solo se
 pierda soporte observado. Las entregas contienen agregados.
+
+## Resultados y verificación
+
+El [README](../README.md#ejecutar-el-mvp-de-robustez) describe el comando.
+La ficha local está en `data/derived/design_robustness/report.html`.
+El SHA-256 del derivado coincide con la [entrada del primer MVP](08_SEMINAR_MVP.md#evidencia-de-implementación--2026-11-29).
+
+| Configuración | n | a0–a1 (años) | Mínimo personas / sitios por celda | Mayor concentración inicial | Retiradas que dejan celdas vacías |
+|---|---:|---|---:|---:|---:|
+| Completa | 1.027 | 11,6–20,0 | 2 / 1 | 28,6 % | 1 |
+| P10–P90 | 821 | 12,2–18,0 | 3 / 1 | 37,7 % | 1 |
+| P15–P85 | 583 | 13,7–18,2 | 3 / 1 | 29,1 % | 1 |
+| P20–P80 | 534 | 13,5–17,3 | 5 / 4 | 26,3 % | 0 |
+| P25–P75 | 481 | 13,3–16,7 | 5 / 4 | 32,4 % | 0 |
+
+Las 99 retiradas conservan la estimabilidad en las tres tolerancias.
+En la cohorte completa, retirar CALTECH deja sin observaciones al grupo
+femenino ASD en el bin [20, 22). Retirar NYU multiplica por 1,43 el factor
+de varianza teórico en esa misma configuración. Son dos propiedades
+distintas del diseño, documentadas en `endpoint_support.csv` y
+`site_deletions.csv`.
+
+Ninguna ventana reúne los seis criterios para destacarla en la ficha.
+P20–P80 cumple cinco, con separación de 3,8 años frente al mínimo fijado
+de 4. El resultado deja abierta una pregunta para el equipo: si vale la
+pena estudiar un contraste de edades más próximas. La cohorte completa
+queda como escenario descriptivo de escasez para la discusión.
+
+Pasaron las once pruebas automatizadas, incluidas las de ambos MVP.
+Un clon limpio reconstruyó el derivado y reprodujo byte a byte las 15
+salidas del primer MVP y las siete del segundo. La revisión visual en
+Chromium a 390 y 1.280 px comprobó las tablas y el mapa tras la corrección.
+Queda pendiente la reproducción por otro integrante del equipo.
+
+Reglas y alcance en `7a973f8`. Implementación y pruebas en `cb295f5`,
+`7f0c339`, `6794ab1`, `ebed364` y `371383f`.

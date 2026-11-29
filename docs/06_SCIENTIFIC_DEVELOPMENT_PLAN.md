@@ -100,7 +100,8 @@ revisar documentos y auditar descriptivamente covariables. Pendiente de G1:
 instalar implementaciones de investigación, ajustar modelos, calibrar el
 generador con ajustes o ejecutar simulaciones. El MVP implementa la parte
 descriptiva de SD1; la aceptación conjunta y la decisión de elegibilidad siguen
-pendientes.
+pendientes. El [MVP de robustez](09_DESIGN_ROBUSTNESS_MVP.md) aporta a SD1
+la retirada de sitios con edades fijas y una comparación de ventanas.
 La auditoría descriptiva propuesta no se presenta como regla de calibración
 validada. Una regla predictiva general requerirá variar y reservar diseños,
 además de los escenarios actuales; véase §4 de la propuesta.

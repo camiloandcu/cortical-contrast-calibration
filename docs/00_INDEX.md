@@ -1,12 +1,13 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: entrega técnica de la auditoría descriptiva ABIDE I.
+Foco actual: robustez del contraste por edad y sitio en ABIDE I.
 
 ## Estado y autorización actuales
 
-- Etapa: MVP descriptivo implementado y verificado. Pendiente la reproducción
-  por otro integrante para la aceptación del equipo.
+- Etapa: MVP descriptivo y [MVP de robustez](09_DESIGN_ROBUSTNESS_MVP.md)
+  implementados. Pendiente la reproducción por otro integrante para la
+  aceptación del equipo.
 - [MVP técnico](08_SEMINAR_MVP.md): tablas, figuras e informe local. La preparación
   de la exposición quedó fuera de esta entrega por decisión de Camilo.
 - [Registro de decisiones](05_TEAM_DECISIONS.md): alcance y pendientes del
@@ -15,12 +16,11 @@ Foco actual: entrega técnica de la auditoría descriptiva ABIDE I.
   correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
 - Evidencia: [implementación y verificaciones](08_SEMINAR_MVP.md#evidencia-de-implementación--2026-11-29).
   [Reproducción desde el README](../README.md#ejecutar-el-mvp-descriptivo).
-- Publicación pendiente. La sesión activa de Codex rechazó el push a `main`
-  con la regla anterior. El ajuste local ya pasó las comprobaciones en disco.
-  [Codex carga estas reglas al iniciar](https://learn.chatgpt.com/docs/agent-configuration/rules#create-a-rules-file).
-- Siguiente acción: reiniciar Codex y publicar los commits verificados de `main`.
-  Otro integrante debe reproducir la auditoría para la aceptación del equipo.
-  Un segundo MVP requiere definir su alcance. G1 sigue pendiente para el protocolo inferencial.
+- El primer MVP ya está en `origin/main`. Los resultados del segundo MVP
+  y la evidencia de verificación están en el [plan de robustez](09_DESIGN_ROBUSTNESS_MVP.md#resultados-y-verificación).
+- Siguiente acción científica. El equipo reproduce los resultados y discute
+  si comparar edades más cercanas responde una pregunta útil. G1 sigue
+  pendiente para el protocolo inferencial.
 
 ## Modo de entrega
 

@@ -52,6 +52,14 @@ esta entrega las diapositivas, Canva y el ensayo. El tope técnico es de 18
 horas. Un eventual segundo MVP requiere definir su alcance. La
 [especificación técnica](08_SEMINAR_MVP.md) contiene la evidencia de aceptación.
 
+## Segundo MVP descriptivo — 2026-11-29
+
+Camilo autorizó iniciar el [MVP de robustez por edad y sitio](09_DESIGN_ROBUSTNESS_MVP.md)
+en la continuación de la auditoría de ABIDE I. La retirada de sitios mantiene
+fijas las edades dentro de cada configuración. Las ventanas y los criterios
+operativos se fijaron antes de generar resultados. El equipo conserva la
+decisión sobre una futura comparación y el alcance inferencial sigue sujeto a G1.
+
 ## Registro histórico de acuerdos y preparación
 
 ## Acuerdos comunicados por Camilo
