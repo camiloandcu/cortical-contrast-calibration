@@ -14,7 +14,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from seminar_mvp.cohorts import FIELDS, GROUPS, Participant
-from seminar_mvp.robustness import choose_windows, define_designs, run_design
+from seminar_mvp.robustness import choose_windows, define_designs, run_design, run_robustness
 
 
 def make_rows(*, whole_group_at_b=False):
@@ -53,6 +53,19 @@ class DesignTests(unittest.TestCase):
         self.assertTrue(original["estimable_at_all_tolerances"])
         self.assertEqual(remaining["status"], "not_estimable")
         self.assertIsNone(remaining["variance_factor"])
+
+    def test_existing_empty_cell_is_not_attributed_to_removing_a_site(self):
+        rows = [
+            Participant(site, group, Decimal(age), True, False, "ok")
+            for site in ("A", "B") for group in GROUPS
+            for age in ((10, 18, 20) if group == ("1", "1") else (10, 12, 12, 18, 20))
+        ]
+        designs, deletions, _, _ = run_robustness(rows)
+        self.assertEqual(designs[0]["empty_pooled_cells"], 1)
+        baseline = [row for row in deletions if row["design"] == "complete"]
+        self.assertEqual(len(baseline), 2)
+        self.assertTrue(all(row["empty_pooled_cells"] == 1 for row in baseline))
+        self.assertTrue(all(row["newly_empty_pooled_cells"] == 0 for row in baseline))
 
     def test_window_snap_preserves_full_bins_only(self):
         rows = [Participant("A", ("1", "1"), Decimal(age), True, False, "ok")
