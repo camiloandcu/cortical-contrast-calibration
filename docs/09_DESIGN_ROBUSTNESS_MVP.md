@@ -94,11 +94,14 @@ de 4. El resultado deja abierta una pregunta para el equipo: si vale la
 pena estudiar un contraste de edades más próximas. La cohorte completa
 queda como escenario descriptivo de escasez para la discusión.
 
-Pasaron las once pruebas automatizadas, incluidas las de ambos MVP.
+Pasaron las doce pruebas automatizadas, incluidas las de ambos MVP. La
+revisión independiente reprodujo las cinco configuraciones, las 99 retiradas
+y las 832 celdas agrupadas con una parametrización alternativa. La ficha y
+los CSV distinguen los vacíos iniciales de aquellos causados por una retirada.
 Un clon limpio reconstruyó el derivado y reprodujo byte a byte las 15
 salidas del primer MVP y las siete del segundo. La revisión visual en
 Chromium a 390 y 1.280 px comprobó las tablas y el mapa tras la corrección.
 Queda pendiente la reproducción por otro integrante del equipo.
 
 Reglas y alcance en `7a973f8`. Implementación y pruebas en `cb295f5`,
-`7f0c339`, `6794ab1`, `ebed364` y `371383f`.
+`7f0c339`, `6794ab1`, `ebed364`, `371383f`, `e9ac2e3` y `3736f3e`.
