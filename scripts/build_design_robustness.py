@@ -30,8 +30,10 @@ def write_results(output, designs, deletions, support):
              bounds_inclusion=row["bounds_inclusion"], duplicate_of=row["duplicate_of"])
         for row in designs
     ])
-    write_csv(output / "site_deletions.csv", (*fieldnames, "removed_site", "variance_ratio"), [
-        dict(metrics(row), removed_site=row["removed_site"], variance_ratio=row["variance_ratio"])
+    write_csv(output / "site_deletions.csv", (*fieldnames, "removed_site", "variance_ratio",
+                                                "newly_empty_pooled_cells"), [
+        dict(metrics(row), removed_site=row["removed_site"], variance_ratio=row["variance_ratio"],
+             newly_empty_pooled_cells=row["newly_empty_pooled_cells"])
         for row in deletions
     ])
     support_fields = ("design", "removed_site", "endpoint", "age", "age_lower", "age_upper_exclusive",

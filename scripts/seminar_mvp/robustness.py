@@ -64,6 +64,10 @@ def run_design(rows, sites, *, fixed_ages=None):
     return overview, pooled, audit["site_counts"]
 
 
+def empty_cells(support):
+    return {(row["endpoint"], row["diagnosis"], row["sex"]) for row in support if row["n"] == 0}
+
+
 def run_robustness(rows):
     sites = sorted({row.site for row in rows if row.site})
     overviews, deletions, supports, preceding = [], [], [], []
@@ -75,6 +79,7 @@ def run_robustness(rows):
                         for x in bounds], bounds_inclusion=inclusion, duplicate_of=duplicate)
         overviews.append(original)
         supports.extend(dict(design=name, removed_site="", **record) for record in support)
+        empty_before = empty_cells(support)
         if original["ages"] is None:
             continue
         fixed = tuple(Decimal(str(age)) for age in original["ages"])
@@ -85,7 +90,8 @@ def run_robustness(rows):
             ratio = factor / reference if factor is not None and reference else None
             if ratio is not None and ratio < 1 and not isclose(ratio, 1, abs_tol=1e-8):
                 raise ValueError("El factor de varianza bajó al quitar filas del mismo contraste.")
-            deletions.append(dict(design=name, removed_site=removed, variance_ratio=ratio, **result))
+            deletions.append(dict(design=name, removed_site=removed, variance_ratio=ratio,
+                                  newly_empty_pooled_cells=len(empty_cells(support) - empty_before), **result))
             supports.extend(dict(design=name, removed_site=removed, **record) for record in support)
 
     return overviews, deletions, supports, choose_windows(overviews, deletions)

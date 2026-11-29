@@ -57,7 +57,7 @@ def draw_site_map(output, designs, deletions):
             if not result["estimable_at_all_tolerances"]:
                 axis.text(column, index, "×", ha="center", va="center",
                           color="white" if values[index, column] > (maximum + 1) * .5 else "#111111")
-            if result["empty_pooled_cells"]:
+            if result["newly_empty_pooled_cells"]:
                 axis.add_patch(Rectangle((column - .46, index - .43), .92, .86, fill=False,
                                          edgecolor="#bb371f", linewidth=1.7))
     axis.set_xticks(range(len(sites)), sites, rotation=55, ha="right", fontsize=8)
@@ -67,7 +67,7 @@ def draw_site_map(output, designs, deletions):
     bar.set_label("Factor de varianza relativo al diseño sin retirar sitios")
     axis.legend(handles=[
         Patch(facecolor="#ece9e2", label="Sin factor disponible o sitio ausente"),
-        Patch(facecolor="none", edgecolor="#bb371f", label="Una o más celdas quedan vacías"),
+        Patch(facecolor="none", edgecolor="#bb371f", label="Una o más celdas pierden todo su soporte"),
         Patch(facecolor="none", edgecolor="none", label="×  Estimabilidad inestable o no disponible"),
     ], loc="lower left", bbox_to_anchor=(0, 1.005), ncols=3, frameon=False, fontsize=8)
     save(fig, output, "site_fragility")
@@ -98,7 +98,7 @@ def write_sheet(output, summary, deletions):
         for item in local:
             if not item["estimable_at_all_tolerances"]:
                 losses["estimability"] += 1
-            if item["empty_pooled_cells"]:
+            if item["newly_empty_pooled_cells"]:
                 losses["support"] += 1
         ratio = max((item for item in local if item["variance_ratio"] is not None),
                     key=lambda item: item["variance_ratio"], default=None)
@@ -110,7 +110,7 @@ def write_sheet(output, summary, deletions):
         headline.append((NAMES[row["design"]], interval, span, row["n"], row["matrix_n"],
                          row["excluded_covariates"], fmt(row["min_pooled_n"]),
                          fmt(row["min_contributing_sites"]), fmt(row["max_site_share"], percentage=True),
-                         row["max_share_site"] or "—", STATUS[row["status"]], duplicate))
+                         row["max_share_site"] or "—", fmt(row["empty_pooled_cells"]), STATUS[row["status"]], duplicate))
         det.append((NAMES[row["design"]], len(local), losses["estimability"], losses["support"],
                     f"{fmt(ratio['variance_ratio'])} × · {ratio['removed_site']}" if ratio else "—",
                     " · ".join(failed) or ("Cumple" if checks else "Referencia")))
@@ -118,9 +118,9 @@ def write_sheet(output, summary, deletions):
         ("Ventanas y soporte",
          table(("Configuración", "Intervalo", "a0–a1 (años)", "n", "n matriz", "Excluidas de matriz",
                 "Mínimo n por celda", "Mínimo sitios por celda", "Concentración máxima", "Sitio",
-                "Estado principal", "Misma población que"), headline)),
+                "Celdas inicialmente vacías", "Estado principal", "Misma población que"), headline)),
         ("Consecuencias de retirar sitios",
-         table(("Configuración", "Retiradas", "Estimabilidad inestable o ausente", "Retiradas con vacíos",
+         table(("Configuración", "Retiradas", "Estimabilidad inestable o ausente", "Retiradas que vacían celdas",
                 "Mayor razón de varianza", "Criterios pendientes"), det)),
     )
     sections = "".join(f'<h2>{name}</h2><div class="scroll" tabindex="0" role="region" '
@@ -160,6 +160,7 @@ y población. Al retirar un sitio de una ventana, se mantienen fijas esas dos ed
 <h2>Cómo leer la ficha</h2>
 <p>Cada celda corresponde a uno de cuatro grupos y a uno de los dos bins de pertenencia
 de las edades del contraste. Los mínimos resumen las ocho celdas agrupadas.
+La columna de celdas inicialmente vacías registra los vacíos que ya estaban presentes.
 Las figuras y tablas computan soporte con las filas de la matriz, que cuentan con
 las cuatro covariables observadas.</p>
 <p>La razón de varianza compara matrices del mismo contraste, bajo errores independientes
