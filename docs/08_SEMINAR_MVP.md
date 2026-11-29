@@ -169,8 +169,8 @@ poblaciones diferentes. La precisión empírica permanece sin evaluar.
 | Procedencia | `verify_audit.py` verificó hashes de 2.077 fuentes. El perfilado desde fuentes locales en un clon limpio reconstruyó el derivado byte a byte. |
 | Denominadores | Los agregados reconciliaron flujo, grupos, sitios y bins. Las 240 celdas sitio × grupo de las tres poblaciones históricas coincidieron. |
 | Álgebra | Seis pruebas automatizadas cubren rango, estimabilidad, cambio de referencia y escala, faltantes, bins y la CLI. La revisión independiente recalculó Θ como vector de contraste y el factor Σh² con una parametrización alternativa. |
-| Lectura y trazabilidad | La revisión técnica verificó el alcance descriptivo. El informe señala el sitio con una sola persona y las salidas están vinculadas por las huellas de `summary.json`. |
-| Reproducción | Clon limpio y revisor independiente reprodujeron las salidas. La ejecución por otro integrante del equipo sigue pendiente de aceptación humana. |
+| Lectura y trazabilidad | La revisión técnica verificó el alcance descriptivo. El informe señala el sitio con una sola persona y las huellas de `summary.json` vinculan las salidas. La revisión visual en Chromium a 390 y 1.280 px verificó legibilidad, contraste y distinción de ceros después de las correcciones. |
+| Reproducción | El clon limpio reprodujo el derivado y las 15 salidas finales byte a byte. El revisor independiente reprodujo los agregados. La ejecución por otro integrante del equipo sigue pendiente de aceptación humana. |
 
 Commits de implementación y verificación: `8461689`, `ff058a1`, `d10e63f`,
-`789a5a3`, `3eaeb45`, `6b72a65`.
+`789a5a3`, `3eaeb45`, `6b72a65` y `afddefd`.
