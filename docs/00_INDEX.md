@@ -1,7 +1,7 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Eilen, Camilo y Natalia.
-Foco actual: SD3, controles de implementación antes del piloto.
+Foco actual: evidencia de SD3 y ejecución del piloto técnico de SD4.
 
 ## Estado y autorización actuales
 
@@ -20,9 +20,12 @@ Foco actual: SD3, controles de implementación antes del piloto.
   recomienda conservar el contraste corto como sensibilidad metodológica.
 - Los tres MVP descriptivos y el dictamen previo constan en `origin/main`
   desde `0d2d85a`.
-- Siguiente acción. Implementar y verificar los controles de SD3. La
-  reproducción descriptiva por otro integrante sigue pendiente. La evaluación
-  conserva el requisito de congelar R/B en SD5.
+- Los [controles de SD3](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-de-los-controles-de-sd3)
+  verificaron las matrices y el generador. La regla G3 excluye SBL de D por
+  tener una sola fila y deja 533 filas en 19 sitios.
+- Siguiente acción. Completar el piloto A01–A04 y deliberar en SD5 sobre
+  coste, estabilidad y precisión de evaluación. La reproducción descriptiva
+  por otro integrante sigue pendiente.
 
 ## Modo de entrega
 

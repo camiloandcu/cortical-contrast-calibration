@@ -68,13 +68,15 @@ resultados finales.
   de ajuste y sus pesos totales `w_j=n_j/N`, comunes a los cuatro grupos.
   Excluir lotes unitarios para todos los métodos y recalcular soporte y pesos
   según §4.
-- **Bloque D propuesto, sujeto al presupuesto.** Definir dos celdas de diseño restringido en la
-  ventana P20–P80 `[12,22)` (534 filas), con técnica de localización y escala,
+- **Bloque D, sujeto al presupuesto de evaluación.** Definir dos celdas de
+  diseño restringido en la ventana P20–P80 `[12,22)` (534 filas antes de G3),
+  con técnica de localización y escala,
   bajo señal nula y alternativa. Emparejar cada celda con su análoga de A
   observada, derivando de A el contraste secundario de 13,5 y 17,3 años
   sin volver a generar ni ajustar por el mero cambio de extremos. Usar el
   mismo `m_rj(a,s,d)` en años y la misma escala generadora por región en
-  ambos diseños, con pesos `n_j/1027` y `n_j/534`, respectivamente. D toma
+  ambos diseños, con pesos `n_j/1027` y `n_j/533`, respectivamente, después
+  de excluir el lote unitario SBL en D. D toma
   las filas de la misma réplica de A, con idénticos residuos y parámetros
   técnicos por sitio. Para este par se propone centrar las perturbaciones
   técnicas con los pesos de A y conservar `γ` y `δ` al restringir filas.
@@ -293,3 +295,40 @@ cuadrática y sustenta la [decisión técnica de G1](05_TEAM_DECISIONS.md#decisi
 La auditoría descriptiva propuesta no se presenta como regla de calibración
 validada. Una regla predictiva general requerirá variar y reservar diseños,
 además de los escenarios actuales; véase §4 de la propuesta.
+
+## Evidencia de los controles de SD3
+
+Verificado con el plan y configuración aprobados en `2bf5b6c` y `5a349d4`,
+Python 3.13.14, NumPy 2.5.3 y SciPy 1.18.1.
+
+| Puerta | Evidencia local | Resultado |
+|---|---|---|
+| G3 | Matrices para A observado y balanceado y para D, en bases lineal y cuadrática. Registro de rango, espectro, estimabilidad, celdas, concentraciones, pesos y exclusiones. | A observado tiene 1.027 filas en 20 sitios; su contraste amplio sigue estimable y pierde una celda al retirar CALTECH. A balanceado tiene 1.052 filas. D conserva 533 filas en 19 sitios al excluir SBL, con mínimo agrupado de cinco en los extremos. Los diseños son admisibles para los tres comparadores. |
+| G4 | Recuperación de coeficientes conocidos y control aditivo OLS. Intervalo conjunto reproducido mediante residualización de sitio y pseudoinversa. | Errores absolutos máximos `2,00×10⁻¹⁵` (coeficientes), `1,11×10⁻¹⁵` (identidad puntual) y `1,67×10⁻¹⁵` (intervalos). |
+| G5 | Matrices E1/H0/H1 inspeccionadas, recuperación de verdad estructural, igualdad de filas comunes A–D, verificación de semillas y prefijos bootstrap, casos de fallo e intervalos con denominadores explícitos. | 18 matrices, 359.640 semillas comprobadas y 10 réplicas bootstrap de control válidas. Se calibró la referencia de nivel, escala y dependencia en 68 regiones. La rama empírica conserva su alcance descriptivo. |
+
+Para ComBat paramétrico se usa una implementación local en doble precisión
+con iteración acotada y convergencia explícita. Las matrices protegidas de
+H0 y H1 coincidieron con las matrices que usa neuroCombat 0.2.12 tras su
+conversión a `float32`. En seis comparaciones lineales y cuadráticas, la
+máxima diferencia de los valores armonizados fue `1,81×10⁻⁶ mm`.
+La revisión independiente también contrastó el resultado con una
+implementación escalar y obtuvo diferencia máxima `2,38×10⁻¹¹ mm`.
+[Código de referencia de neuroCombat](https://github.com/Jfortin1/neuroCombat).
+
+Reproducir desde la raíz con el derivado local existente y una ruta nueva.
+La referencia externa se usa para verificar y queda fuera del entorno mínimo
+del piloto. Instalar ambas listas si se ejecutan también las pruebas de los
+MVP descriptivos.
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-cortical-benchmark.txt
+uv pip install --python .venv/bin/python neuroCombat==0.2.12 pandas==3.1.1
+OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/verify_cortical_benchmark.py \
+  --input data/derived/abide1_freesurfer_thickness.csv \
+  --output data/derived/cortical-controls --compare-upstream
+```
+
+`summary.json` identifica la entrada, versiones, código y controles.
+`private_matrices.npz` y `local_reference_parameters.npz` se conservan fuera
+de Git junto con el derivado. Los controles usan la raíz de semillas de SD3.
