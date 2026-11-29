@@ -3,6 +3,8 @@
 Esta configuración usa el esquema OpenSpec `spec-driven` para
 **Codex y Antigravity**. Las habilidades y workflows se incluyen en Git.
 No hace falta la configuración personal de quien preparó el repositorio.
+En Showcase, usar este flujo cuando se pida o acuerde para un entregable.
+El trabajo habitual se rige por la [guía de colaboración](../docs/07_COLLABORATION_GUIDE.md).
 
 ## Preparar un clon
 
@@ -25,7 +27,7 @@ No ejecutar `init` al clonar: las integraciones ya están versionadas.
 
 En cualquiera de los dos agentes se puede pedir:
 
-> Inicia el work item SD1. Lee AGENTS.md y prepara la propuesta OpenSpec para
+> Usa OpenSpec para preparar una propuesta del work item SD1 para
 > revisión humana. Detente antes de implementar.
 
 También se puede invocar explícitamente:
@@ -53,7 +55,7 @@ openspec validate <nombre> --strict
 openspec status --change <nombre>
 ```
 
-Las personas revisan los archivos mediante diff/PR y solicitan cambios o aprueban
+Las personas revisan los archivos mediante diff, reunión o PR y solicitan cambios o aprueban
 explícitamente el alcance presentado. El agente conserva evidencia de quién
 aprobó, qué revisión y cuándo, sin inventarla. Los acuerdos científicos se
 registran en el documento de decisiones; las tres personas deben aprobar G1
@@ -63,8 +65,8 @@ OpenSpec no impone por sí solo una barrera técnica que sustituya esta revisió
 
 Tras la aprobación, una petición explícita puede iniciar implementación con
 `$openspec-apply-change` en Codex o `/opsx-apply` en Antigravity. La aceptación
-humana, sincronización de specs, archivo y merge conservan sus gates separados;
-no ejecutar sync/archive automáticamente al terminar tareas.
+científica se registra donde corresponda. Acordar la sincronización y el archivo
+si se usaron specs. La publicación sigue el flujo normal de Showcase.
 
 `docs/` conserva protocolo, decisiones y planificación científica. Las specs
 principales de OpenSpec solo reflejarán comportamiento adoptado tras revisión;

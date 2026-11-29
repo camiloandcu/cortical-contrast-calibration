@@ -21,15 +21,15 @@ sin horas garantizadas ni presupuesto de cómputo de pago.
    Los agentes deben leer primero [AGENTS.md](AGENTS.md); no necesitan
    las habilidades privadas ni la configuración personal de otro integrante.
 
-El repositorio es público para lectura y clonación. La escritura requiere
-invitación como colaborador o un fork y pull request. Las tres personas revisan
-las decisiones científicas en conjunto; cada tarea tiene un ejecutor temporal.
+Quienes tienen acceso de escritura pueden trabajar en `main` con cambios
+pequeños y verificados. Desde un fork se puede contribuir mediante PR.
+Las tres personas siguen revisando las decisiones científicas en conjunto.
 
-## Paso 0: preparar OpenSpec para Codex o Antigravity
+## Paso 0 opcional: preparar OpenSpec para Codex o Antigravity
 
 Si ya tienes OpenSpec, comprueba `openspec --version` y continúa con el clon.
 No hace falta reinstalarlo. Las auditorías Python no requieren OpenSpec ni Node.js.
-Para instalar desde cero, preparar Node.js >=20.19.0 y el CLI global:
+Si vas a usar OpenSpec por primera vez, prepara Node.js >=20.19.0 y el CLI global:
 
 ### Windows (PowerShell)
 
@@ -74,7 +74,7 @@ Las integraciones ya están versionadas: no ejecutar `npm install` ni
 `openspec init` dentro del clon. Comprobar `openspec list --json`; en PowerShell
 se puede usar `openspec.cmd`. Pedir al agente:
 
-> Inicia el work item SD1 y prepara la propuesta para revisión humana.
+> Usa OpenSpec para preparar una propuesta del work item SD1.
 
 El agente genera alcance, diseño, requisitos y tareas y se detiene antes de
 implementar. Consultar la [guía de OpenSpec](openspec/README.md) para comandos,

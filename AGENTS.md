@@ -38,34 +38,21 @@ support, scenario splits and seeds before inspecting effects. Keep 68 regions
 in EB harmonization. Mark verified facts, inference and unknowns; never guarantee
 novelty, calibration, power or publication. Do not invent results or approvals.
 
-## Work items with OpenSpec
+## Showcase workflow
 
-When asked to start a work item, read `openspec/README.md`, identify the item
-in `docs/06_SCIENTIFIC_DEVELOPMENT_PLAN.md` and check actual approvals in
-`docs/05_TEAM_DECISIONS.md`. Generate one proposal using `openspec-propose`;
-reuse an existing matching change rather than duplicating it. If the item is
-too broad, propose one bounded outcome and show remaining coverage for review.
-Use the globally installed CLI via `openspec <command>`.
-See README.md for Windows/Linux installation if the CLI is absent.
-Create proposal, design, spec deltas and tasks under `openspec/changes/<name>/`.
-Present the artifacts, open decisions and validation evidence, then STOP.
-Do not implement on a request to start an item. Wait for explicit human approval
-of the presented scope; scientific execution also requires the joint G1 gate.
-CLI readiness and generated approval fields cannot establish authorization.
-Codex and Antigravity share versioned OpenSpec skills under `.agents/skills/`;
-Antigravity also has `.agents/workflows/opsx-*.md`. Personal setup is unnecessary.
-
-## Repository workflow
-
-- Read only the context needed for the current task and its approval state.
-- Propose and obtain approval before architecture or multi-file implementation;
-  proceed directly for a small, clearly authorized correction.
-- Use short-lived branches and Conventional Commits. Avoid concurrent edits to
-  the same files. Subagents are optional for bounded work, never automatic.
-- Do not push, merge or update `main`, `master` or `develop` without explicit
-  approval. Review scientific changes jointly through pull requests.
-- GitHub CLI `gh` is authorized for this repository. New account/service access,
-  collaborator invitations and paid resources require user authorization.
+- Work directly on `main` with small Conventional Commits. Fetch and integrate
+  remote changes without rewriting shared history. Use branches or pull requests
+  when they help isolate work or collect feedback.
+- One approval covers the agreed deliverable and its checks. For new substantial
+  scope, agree on a short plan with an outcome and acceptance criteria. Proceed
+  directly with authorized work and small in-scope corrections.
+- Use the existing plan or MVP document to track work. OpenSpec is optional.
+  When explicitly requested, follow `openspec/README.md` and the versioned
+  instructions for Codex and Antigravity. Its artifacts confer no approval.
+- Camilo authorizes direct push and merge of verified in-scope work. GitHub CLI
+  `gh` is authorized. New accounts, invitations and spending require approval.
+- Record joint scientific decisions with the reviewed revision in
+  `docs/05_TEAM_DECISIONS.md`. Reviews may use a diff, meeting or PR.
 - Never commit credentials, participant-level data, downloaded sources,
   notebook outputs or unreviewed execution artifacts. Keep exclusions in
   `.gitignore`; audit the tracked file list before publication.
@@ -75,5 +62,5 @@ Antigravity also has `.agents/workflows/opsx-*.md`. Personal setup is unnecessar
 - Full local data check after reconstruction: `python3 scripts/verify_audit.py`.
 - Do not add research dependencies until the execution plan is approved.
 - Update the decision/task documents with completed work, remaining tasks,
-  branch/PR/commit references, checks and blockers before handing off unfinished
+  commit references, relevant PRs, checks and blockers before handing off unfinished
   work. Keep status there, not in this context map.
