@@ -3,7 +3,7 @@
 Estado: **borrador; no autoriza ejecución científica**. Complementa el
 [protocolo](03_REFINED_PROPOSAL.md), sin reemplazar sus fórmulas, escenarios
 o reglas. Los [acuerdos y pendientes](05_TEAM_DECISIONS.md) distinguen decisiones
-comunicadas por Camilo de aprobación conjunta. Las tres personas revisan todo.
+comunicadas por Camilo de aprobación conjunta. Las tres personas revisan las decisiones científicas.
 
 **Actualización 2026-11-28:** el [MVP del semillero](08_SEMINAR_MVP.md) es una
 entrega descriptiva previa, aprobada por Camilo, con 24 horas de una persona.
@@ -49,9 +49,10 @@ proyecto ya tiene fecha límite externa, prevalece y se ajusta el alcance.
 | 11–12 | SD8: síntesis y reproducción | Tablas/figuras, límites, reproducción por otro integrante y borrador metodológico si procede | Revisión conjunta; utilidad demostrada o conclusión negativa/inconclusa explícita |
 
 Cada tarea tendrá un ejecutor temporal para evitar ediciones simultáneas,
-sin dividir la autoridad científica por disciplina. Una PR registra objetivo,
-archivos, comprobaciones, incertidumbres y revisión conjunta. La persona que
-no ejecutó reproduce al menos un lote antes de aceptar resultados finales.
+sin dividir la autoridad científica por disciplina. El registro del entregable
+conserva objetivo, revisión, comprobaciones e incertidumbres. Una persona
+distinta de quien ejecutó reproduce al menos un lote antes de aceptar
+resultados finales.
 
 ## Cómputo en Colab gratuito
 

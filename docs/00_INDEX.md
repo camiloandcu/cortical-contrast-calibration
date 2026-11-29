@@ -6,8 +6,7 @@ para semilleristas y profesores, con posible continuidad en neuroimagen/GNA.
 
 ## Estado y autorización actuales
 
-- Etapa: revisión de fundamento y especificación del MVP académico. Entrega
-  documental local en rama **docs/adversarial-seminar-mvp**; sin OpenSpec nuevo.
+- Etapa: revisión de fundamento y especificación del MVP académico.
 - Camilo aprobó la revisión documental, bibliografía y plan de MVP de una
   persona: 4 días × 6 horas, con agentes. Los tres prepararán la exposición.
   El [registro de decisiones](05_TEAM_DECISIONS.md) preserva el alcance y los
@@ -24,6 +23,20 @@ para semilleristas y profesores, con posible continuidad en neuroimagen/GNA.
   **PASS documental y plan**; cinco DOI y un PMID de la revisión comprobados.
   Verificación del repositorio: 50 archivos, 106 enlaces locales, cero errores.
   No acredita implementación, calibración ni contacto con GNA.
+
+## Modo de entrega
+
+**Showcase académico.** El primer hito es el [MVP descriptivo del semillero](08_SEMINAR_MVP.md),
+con 24 horas de ejecución y presupuesto de cómputo de USD 0. Si la reproducción
+o la verificación quedan pendientes, reducir la exposición a la evidencia
+verificada según el plan del MVP. El protocolo inferencial continúa sujeto a
+G1 y a la aprobación conjunta del plan de ejecución.
+
+Camilo autorizó integrar y publicar cambios verificados directamente en
+`main`. La [guía de colaboración](07_COLLABORATION_GUIDE.md) describe el flujo.
+Una aprobación cubre el alcance acordado. Las ramas, las PR y OpenSpec se usan
+cuando aporten a la entrega. Cualquier adopción de Production se documentará
+mediante una decisión explícita.
 
 ## Antecedente de octubre
 

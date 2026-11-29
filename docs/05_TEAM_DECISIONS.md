@@ -7,9 +7,9 @@ investigadores y sus agentes; permite saber qué ejecutar y dónde detenerse.
 
 Nombre de trabajo: **Calibración de contrastes corticales**. Se usa este nombre
 o «esta propuesta» en los documentos, evitando las etiquetas internas anteriores.
-Nombre previsto para GitHub: `cortical-contrast-calibration`; publicación
-explícitamente autorizada por Camilo, bloqueada por el guard del entorno.
-La carpeta local conserva su ruta actual.
+Repositorio público en GitHub: [cortical-contrast-calibration](https://github.com/camiloandcu/cortical-contrast-calibration).
+El [índice](00_INDEX.md#modo-de-entrega) registra el modo Showcase y el alcance
+de la autorización de publicación. La carpeta local conserva su ruta actual.
 
 ## Acuerdo para el semillero — 2026-11-28
 
@@ -58,7 +58,7 @@ el plan del MVP, sin crear un cambio OpenSpec para esta entrega documental.
 | Comparadores | Mantener E1 GLS, H0/H1 ComBat e incertidumbre de todo el procedimiento | Misma población, modelo final y 68 regiones EB |
 | Regiones y tolerancias | Conservar las tres regiones y criterios propuestos como base de aprobación estadística conjunta | No sustituir la revisión estadística por este registro |
 | Empírico | Sensibilidad secundaria condicionada a soporte; sin afirmaciones anatómicas confirmatorias | Θ, C̄ o solo auditoría según elegibilidad |
-| Organización | Las tres personas revisan todo conjuntamente | No hay responsables exclusivos por disciplina; asignar solo ejecutor temporal por tarea |
+| Organización | Las tres personas revisan las decisiones científicas conjuntamente | No hay responsables exclusivos por disciplina; asignar solo ejecutor temporal por tarea |
 | Plazo y recursos | Tres meses; Colab gratuito disponible para cada integrante, sin presupuesto de compra autorizado | Medir capacidad efectiva; no asumir cuotas diarias garantizadas |
 | Autorización actual | Preparar/publicar el paquete y planificar; auditoría descriptiva ya autorizada | No instalar ni ejecutar modelos/simulaciones de investigación todavía |
 
@@ -78,8 +78,8 @@ el plan del MVP, sin crear un cambio OpenSpec para esta entrega documental.
 
 ## Registro de revisión conjunta
 
-No inventar nombres, votos ni aprobaciones. Cada integrante agrega su revisión
-en la PR correspondiente; el acuerdo se resume aquí con fecha y commit.
+No inventar nombres, votos ni aprobaciones. Cada integrante deja constancia de su revisión por el medio acordado.
+El acuerdo se resume aquí con fecha y commit.
 
 | Integrante | Revisión del plan científico | Aprobación del piloto |
 |---|---|---|
@@ -111,9 +111,8 @@ publicación». El guard personal `publishing` volvió a bloquear antes de ejecu
 autorización recibida. No se creó el remoto ni se subió contenido. Acción preparada: crear
 `camiloandcu/cortical-contrast-calibration` público y subir únicamente `setup/public-repository`.
 Reversión posible: hacerlo privado o eliminarlo, sin retirar copias ajenas.
-No reintentar bajo otra forma para eludir el guard. Pendiente: resolver el
-bloqueo del entorno; la autorización del usuario ya está recibida. `main` no se
-crea ni actualiza sin autorización explícita.
+No reintentar bajo otra forma para eludir el guard. El remoto se publicó posteriormente. La autorización vigente para trabajar
+en `main` está en el índice.
 
 ## Flujo de propuestas OpenSpec
 
@@ -133,11 +132,11 @@ Evidencia: prueba temporal de los cuatro artefactos, carga de reglas del proyect
 y validación estricta correctas. La verificación del repositorio y del clon limpio
 se registra en la PR. No se probó la interfaz de los editores ni una instalación
 Windows; la detección de habilidades requiere abrir/reiniciar el workspace.
-Pendiente: revisión humana de esta configuración y las aprobaciones científicas
-ya indicadas. Aceptación, sync/archive y merge no se ejecutan automáticamente.
+El setup quedó integrado en `main`. Las aprobaciones científicas pendientes
+constan arriba.
 
 Entrega del setup: commit `faf2b18`, rama subida y
-[PR #1 lista para revisión](https://github.com/camiloandcu/cortical-contrast-calibration/pull/1).
+[PR #1 integrada](https://github.com/camiloandcu/cortical-contrast-calibration/pull/1).
 Repositorio y clon limpio: 48 archivos, 90 enlaces locales, cero errores;
 CLI global reconoce contexto y cambios sin dependencias npm locales. Allowlist
-verificada con rutas permitidas y casos negativos. No se modificó `main`.
+verificada con rutas permitidas y casos negativos.
