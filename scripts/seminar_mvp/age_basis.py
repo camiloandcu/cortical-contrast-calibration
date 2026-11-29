@@ -1,5 +1,6 @@
 """Paired audit of the linear and quadratic age bases at fixed ages."""
 
+from collections import Counter
 from decimal import Decimal
 from math import isclose
 
@@ -23,7 +24,12 @@ def compare_bases(rows, sites, ages, scenario, removed_site):
     for basis in ("linear", "quadratic"):
         audit, support, shares = audit_cohort(rows, sites, fixed_ages=ages, quadratic=basis == "quadratic")
         diagnostics = audit["diagnostics"]
-        pooled = [row for row in support if row["scope"] == "pooled"]
+        def cell(record):
+            return record["endpoint"], record["diagnosis"], record["sex"]
+
+        counts = Counter(cell(row) for row in support if row["scope"] == "site" and row["n"])
+        pooled = [dict(row, contributing_sites=counts[cell(row)]) for row in support
+                  if row["scope"] == "pooled"]
         peak = max((row for row in shares if row["scope"] == "site"),
                    key=lambda row: row["share"], default={})
         models.append({
