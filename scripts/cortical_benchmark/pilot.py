@@ -85,16 +85,16 @@ def stop_on_signal(signum, _):
     raise KeyboardInterrupt(f"pilot interrupted by signal {signum}")
 
 
-def impose_limits(previous_cpu, process_start):
-    remaining = CPU_BUDGET - previous_cpu
-    if remaining <= 0:
-        raise ValueError("Pilot CPU budget exhausted")
-    # Linux reports process CPU usage from process creation. The hard CPU
-    # limit bounds overshoot to one accounting second after the soft signal.
-    soft = max(1, math.ceil(process_start + remaining))
+def impose_limits(previous_cpu):
+    # Use whole process CPU seconds and round the hard limit down so the
+    # accumulated allocation, including prior sessions, stays within budget.
+    hard = math.floor(CPU_BUDGET - previous_cpu)
     _, hard_allowed = resource.getrlimit(resource.RLIMIT_CPU)
-    hard = soft + 1 if hard_allowed == resource.RLIM_INFINITY else min(soft + 1, hard_allowed)
-    resource.setrlimit(resource.RLIMIT_CPU, (min(soft, hard), hard))
+    if hard_allowed != resource.RLIM_INFINITY:
+        hard = min(hard, hard_allowed)
+    if hard - 1 <= process_time():
+        raise ValueError("Insufficient pilot CPU budget to resume safely")
+    resource.setrlimit(resource.RLIMIT_CPU, (hard - 1, hard))
     _, memory_allowed = resource.getrlimit(resource.RLIMIT_AS)
     cap = RAM_LIMIT if memory_allowed == resource.RLIM_INFINITY else min(RAM_LIMIT, memory_allowed)
     resource.setrlimit(resource.RLIMIT_AS, (cap, memory_allowed))
@@ -185,7 +185,6 @@ def summary(state):
 
 def run(input_path, output, control_summary):
     # Reserve the lock before reading or changing any pilot checkpoints.
-    process_start = 0
     output.mkdir(parents=True, exist_ok=True)
     with (output / "pilot.lock").open("a", encoding="utf-8") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -203,7 +202,7 @@ def run(input_path, output, control_summary):
         if len(state["tasks"]) == len(PILOT) * REPLICATES:
             write_json(output / "summary.json", summary(state))
             return
-        impose_limits(previous_cpu, process_start)
+        impose_limits(previous_cpu)
         path = output / "state.json"
         try:
             observed = build_design(population, (WIDE, SHORT))
@@ -216,7 +215,7 @@ def run(input_path, output, control_summary):
                     key = f"{cell}-{replicate:03d}"
                     if key in state["tasks"]:
                         continue
-                    if previous_cpu + process_time() - process_start >= CPU_BUDGET:
+                    if previous_cpu + process_time() >= CPU_BUDGET:
                         raise KeyboardInterrupt("pilot CPU budget exhausted")
                     state["active"] = {"key": key, "started_unix": time(),
                                        "process_cpu_at_start": process_time()}
@@ -235,7 +234,7 @@ def run(input_path, output, control_summary):
                                   outer_seed=str(derive_seed("pilot", cell, replicate, 0, "outer-error")))
                     state["tasks"][key] = record
                     state["active"] = None
-                    state["cpu_seconds"] = previous_cpu + process_time() - process_start
+                    state["cpu_seconds"] = previous_cpu + process_time()
                     state["peak_rss_mib"] = max(state["peak_rss_mib"],
                                                  resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
                     write_json(path, state)
@@ -244,12 +243,12 @@ def run(input_path, output, control_summary):
         except (Exception, KeyboardInterrupt) as error:
             state["interruption_log"].append({
                 "active": state["active"], "ended_unix": time(), "reason": type(error).__name__,
-                "session_cpu_seconds": process_time() - process_start,
+                "session_cpu_seconds": process_time(),
             })
             raise
         finally:
             state["active"] = None
-            state["cpu_seconds"] = previous_cpu + process_time() - process_start
+            state["cpu_seconds"] = previous_cpu + process_time()
             state["peak_rss_mib"] = max(state["peak_rss_mib"],
                                          resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
             write_json(path, state)
