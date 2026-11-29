@@ -72,15 +72,16 @@ Se conserva el requisito de revisión explícita por los tres integrantes.
 |---|---|
 | Núcleo simulado | Mantener Θ con 11,6 y 20,0 años en la cohorte completa como diseño observado de escasez. Usar pesos totales de sitio en cada diseño. Conservar el control balanceado artificial del protocolo. |
 | Forma de la edad | Usar base lineal en el núcleo y la base cuadrática jerárquica como sensibilidad ante mala especificación. El MVP verifica propiedades de la matriz; la cobertura de ambas bases queda para la evaluación. |
-| Contraste corto | Llevar 13,5 y 17,3 años a discusión como pregunta distinta. Para este par, preferir la cohorte completa como primera candidata a evaluar. Mantener P20–P80 como sensibilidad de población, con las mismas edades si se comparan ambas directamente. El bloque D del benchmark debe congelar su objetivo propio antes de ejecutar. |
-| Rama empírica | Mantenerla descriptiva hasta acordar la relevancia de 3,8 años y una regla de elegibilidad. La ventana sigue sin cumplir el mínimo del MVP 2. Para el contraste amplio, una retirada vacía una celda agrupada. |
+| Contraste corto | Conservar 13,5 y 17,3 años como sensibilidad metodológica para el bloque D, sujeta al presupuesto de escenarios. Priorizar la cohorte completa y usar P20–P80 como sensibilidad de población, con las mismas edades en ambos diseños. Con la misma cohorte y la base lineal, el contraste solo reescala el amplio. Fijar objetivo, pesos y verdad de cada diseño antes de ejecutar. [Evaluación adversarial](review/05_ADVERSARIAL_REVIEW.md#utilidad-científica-del-contraste-de-135-a-173-años). |
+| Rama empírica | Mantenerla descriptiva con la evidencia actual. El contraste corto carece de justificación como objetivo neurobiológico primario y queda por debajo del mínimo operativo del MVP 2. Para el amplio, una retirada vacía una celda agrupada. Considerar una ilustración transversal secundaria solo si se verifican elegibilidad, calidad de superficies e idoneidad de los intervalos. |
 | Comparadores y regiones | Mantener E1, H0 y H1 con 68 regiones en armonización EB. Evaluar primero los tres contrastes regionales preespecificados en §8. Acordar especificación y criterios de verificación en G1. Inspeccionar las matrices protegidas y verificar la implementación en SD3, antes del piloto. |
 | Piloto y evaluación | Conservar R=30 por cada una de las cuatro primeras celdas observadas de A para verificar estabilidad y coste local. Mantener el presupuesto actual de USD 0. Confirmar B técnico, tope de cómputo, grilla reservada y tolerancias antes de autorizar ejecución y congelar R/B de evaluación después del piloto. |
 
 Para cerrar G1, registrar la revisión de los tres integrantes contra una misma
-revisión del plan. Queda por acordar la relevancia científica del contraste
-corto, la regla de elegibilidad, el bloque D y sus edades/pesos, las condiciones
-reservadas, los criterios de verificación e inferencia y el presupuesto
+revisión del plan. Queda por acordar la regla de elegibilidad, la inclusión
+del contraste corto en la matriz de escenarios del bloque D, sus pesos y
+verdades de referencia, las condiciones reservadas, los criterios de
+verificación e inferencia y el presupuesto
 efectivo. G3 verifica la elegibilidad con la regla acordada en G1. La
 autorización del MVP 3 permite la auditoría de
 covariables. Ajustes sobre grosor, instalación de implementaciones de

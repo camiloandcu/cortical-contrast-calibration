@@ -115,3 +115,70 @@ repositorio con 50 archivos y 106 enlaces locales, cero errores; revisión del
 diff sin errores de espacios. La implementación del MVP, reproducción por otro
 integrante y ensayo con resultados reales son trabajos posteriores. El
 protocolo completo conserva sus puertas científicas.
+
+## Utilidad científica del contraste de 13,5 a 17,3 años
+
+**Dictamen técnico del 2026-11-29. Conservar el contraste como sensibilidad
+metodológica y mantener descriptiva la rama empírica de ABIDE I.** Las edades
+se eligieron por soporte de covariables dentro de la ventana P20–P80. La
+separación de 3,8 años queda por debajo del mínimo operativo de 4 años del
+MVP 2. Ese mínimo sigue vigente para la decisión de ese MVP. La selección
+por soporte permite estudiar inferencia en un diseño observado con mejor
+representación cerca de los extremos. Harían falta una hipótesis regional
+previa y evidencia independiente para priorizar ese intervalo como pregunta
+neurobiológica. [Regla y selección de edades](../09_DESIGN_ROBUSTNESS_MVP.md).
+
+En la cohorte completa, el contraste lineal de 3,8 años es el de 8,4 años
+multiplicado por `3,8/8,4`. Su error estándar se multiplica por el mismo
+factor. La razón de factores de varianza amplio/corto es 4,886, igual a
+`(8,4/3,8)²`. Bajo el mismo ajuste, ambos dan el mismo estadístico de
+prueba de pendiente. Permitir curvatura hace que importen las edades
+concretas. Para una curva cuadrática, el contraste dividido por la separación
+es la derivada en el punto medio, que queda en 15,4 y 15,8 años para los
+dos pares. La cercanía de esos puntos medios limita la interpretación de los
+pares como etapas distintas. [Definición del contraste](../03_REFINED_PROPOSAL.md)
+y [factores de varianza del MVP 3](../10_AGE_BASIS_MVP.md#resultados-para-la-decisión-técnica-de-g1).
+
+**Prueba desde las partes interesadas.** Estas son objeciones analíticas
+planteadas desde cada rol.
+
+- **Neurodesarrollo y GNA.** La adolescencia es un período plausible para
+  estudiar el grosor cortical. Tamnes y colaboradores documentaron patrones
+  longitudinales en ese período. El estudio longitudinal de Andrews y
+  colaboradores sobre autismo llega aproximadamente hasta los 13 años. El
+  estudio multicéntrico de Bedford y colaboradores incluye ABIDE I y sirve
+  de antecedente, con solapamiento de muestras. Para dar prioridad biológica
+  a los 13,5–17,3 años se necesitarían una predicción regional defendible y
+  un seguimiento independiente que abarque ambas edades y represente los
+  cuatro grupos. Una hipótesis de pubertad requeriría medirla.
+  [Tamnes et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28242797/),
+  [Andrews et al., 2024](https://www.nature.com/articles/s41380-024-02592-8.pdf),
+  [Bedford et al., 2020](https://docs.autismresearchcentre.com/papers/2019_Bedford_Large-scale_analysis_sex_age_intelligence.pdf).
+- **Métodos y revisión editorial.** Para las mismas edades cortas, la
+  ventana P20–P80 conserva los mismos recuentos y sitios contribuyentes en
+  las ocho celdas de los extremos. Su factor teórico de varianza es 15,15
+  veces el de la cohorte completa con la base lineal y 10,60 veces con la
+  cuadrática. El ajuste compartido también usa observaciones fuera de esas
+  celdas. Si se incluye el contraste en el bloque D, su aporte se evaluará
+  comparando cobertura, anchura y fallos con verdades preespecificadas y
+  condiciones reservadas. Se deberán fijar las mismas edades al comparar
+  poblaciones y definir la verdad y los pesos de cada diseño antes de
+  ejecutar. Así se puede examinar si cambian las decisiones de inferencia.
+  [Resultados del MVP 3](../10_AGE_BASIS_MVP.md#resultados-para-la-decisión-técnica-de-g1)
+  y [protocolo de evaluación](../03_REFINED_PROPOSAL.md).
+- **Personas autistas y lectura clínica.** Alrededor de 13,5 años hay 10
+  participantes con diagnóstico de autismo y sexo registrado femenino en
+  siete sitios en `[12,14)`. Alrededor de 17,3 años hay cinco en cuatro
+  sitios en `[16,18)`. Las ocho celdas agrupadas siguen ocupadas al retirar
+  cualquier sitio. Quedan por establecer el soporte dentro de los sitios,
+  el control de calidad de superficies y la precisión empírica. Cualquier
+  ilustración futura quedaría circunscrita a las asociaciones transversales
+  de la muestra elegible, con un mapa de extrapolación e intervalos cuya
+  calibración se haya evaluado. Una diferencia transversal entre edades
+  tampoco establece cambios individuales ni utilidad clínica.
+  [MVP 3](../10_AGE_BASIS_MVP.md) (tabla generada `endpoint_support.csv`),
+  [Bedford et al., 2023, control de calidad de superficies](https://api.repository.cam.ac.uk/server/api/core/bitstreams/dfaccd05-4393-4ddc-917b-c77c1c4532f0/content).
+
+La revisión independiente del cálculo confirmó el escalamiento lineal y
+los conteos. La [decisión técnica de G1](../05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
+registra el lugar del contraste en el diseño y la aprobación conjunta pendiente.

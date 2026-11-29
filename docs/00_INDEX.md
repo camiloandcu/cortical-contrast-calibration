@@ -12,11 +12,12 @@ Foco actual: decisión técnica de G1 tras la auditoría de la forma de la edad.
   recomienda pasar a revisión conjunta. La autorización inferencial sigue
   pendiente del acuerdo de los tres integrantes.
 - Evidencia, archivos y reproducción en el [README](../README.md#ejecutar-el-mvp-de-forma-de-la-edad).
-  Cuestiones de novedad y transporte en la [revisión adversarial](review/05_ADVERSARIAL_REVIEW.md).
+  La [revisión adversarial](review/05_ADVERSARIAL_REVIEW.md#utilidad-científica-del-contraste-de-135-a-173-años)
+  recomienda conservar el contraste corto como sensibilidad metodológica.
 - El primer MVP está en `origin/main`. Queda pendiente publicar los MVP 2 y 3.
   La sesión de Codex bloqueó el push a `main` con la regla de inicio.
-- Siguiente acción. Reproducción por otro integrante y revisión conjunta de
-  relevancia del contraste corto, plan de ejecución y parámetros de G1.
+- Siguiente acción. Reproducción por otro integrante y revisión conjunta del
+  plan de ejecución, los escenarios de sensibilidad y los parámetros de G1.
 
 ## Modo de entrega
 
