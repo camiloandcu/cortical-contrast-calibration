@@ -1,6 +1,6 @@
 # Acuerdos del equipo y decisiones pendientes
 
-Registro inicial: 2026-10-17; actualización vigente: **2026-11-28**.
+Registro inicial: 2026-10-17; actualización vigente: **2026-11-29**.
 Las decisiones comunicadas por Camilo se distinguen de
 la aprobación conjunta del protocolo por las tres personas. Consumidores:
 investigadores y sus agentes; permite saber qué ejecutar y dónde detenerse.
@@ -43,6 +43,14 @@ comprime el plan completo de tres meses. Su implementación descriptiva es la
 siguiente acción dentro del alcance acordado; cualquier ampliación inferencial
 conserva sus puertas. Estado y evidencia de implementación se registrarán en
 el plan del MVP, sin crear un cambio OpenSpec para esta entrega documental.
+
+## Alcance vigente del MVP — 2026-11-29
+
+Camilo autorizó implementar la auditoría técnica según el plan, con commits
+pequeños, y dio permiso explícito para commit y push en `main`. Retiró de
+esta entrega las diapositivas, Canva y el ensayo. El tope técnico es de 18
+horas. Un eventual segundo MVP requiere definir su alcance. La
+[especificación técnica](08_SEMINAR_MVP.md) contiene la evidencia de aceptación.
 
 ## Registro histórico de acuerdos y preparación
 

@@ -1,24 +1,17 @@
 # Índice de revisión y propuesta
 
-Actualización: **2026-11-28**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: fortalecer la propuesta y planificar una demostración rigurosa
-para semilleristas y profesores, con posible continuidad en neuroimagen/GNA.
+Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
+Foco actual: construir y verificar la auditoría descriptiva ABIDE I.
 
 ## Estado y autorización actuales
 
-- Etapa: revisión de fundamento y especificación del MVP académico.
-- Camilo aprobó la revisión documental, bibliografía y plan de MVP de una
-  persona: 4 días × 6 horas, con agentes. Los tres prepararán la exposición.
-  El [registro de decisiones](05_TEAM_DECISIONS.md) preserva el alcance y los
-  pendientes del protocolo inferencial; no se inventan votos individuales.
+- Etapa: implementación del MVP descriptivo, autorizada por Camilo.
+- [MVP técnico](08_SEMINAR_MVP.md): tablas, figuras e informe local. La preparación
+  de la exposición quedó fuera de esta entrega por decisión de Camilo.
+- [Registro de decisiones](05_TEAM_DECISIONS.md): alcance y pendientes del
+  protocolo inferencial.
 - [Revisión adversarial e investigación](review/05_ADVERSARIAL_REVIEW.md):
   correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
-- [MVP y calendario](08_SEMINAR_MVP.md): construir y verificar auditoría antes
-  de preparar Canva. Presentación de 10 min + 2 de preguntas; fecha supuesta
-  jueves 2026-12-03, pendiente de confirmación exacta. Plantilla no recibida.
-- Siguiente acción: implementar el incremento descriptivo del MVP según su
-  alcance aprobado; no se desarrolló en esta revisión. No ejecutar modelos
-  corticales, armonización o simulaciones por inferencia de este plan documental.
 - Evidencia actual: conteos locales reconciliados; revisión independiente
   **PASS documental y plan**; cinco DOI y un PMID de la revisión comprobados.
   Verificación del repositorio: 50 archivos, 106 enlaces locales, cero errores.
@@ -27,9 +20,9 @@ para semilleristas y profesores, con posible continuidad en neuroimagen/GNA.
 ## Modo de entrega
 
 **Showcase académico.** El primer hito es el [MVP descriptivo del semillero](08_SEMINAR_MVP.md),
-con 24 horas de ejecución y presupuesto de cómputo de USD 0. Si la reproducción
-o la verificación quedan pendientes, reducir la exposición a la evidencia
-verificada según el plan del MVP. El protocolo inferencial continúa sujeto a
+con hasta 18 horas técnicas y presupuesto de cómputo de USD 0. Si la reproducción
+o la verificación quedan pendientes, el plan del MVP define qué evidencia
+puede entregarse. El protocolo inferencial continúa sujeto a
 G1 y a la aprobación conjunta del plan de ejecución.
 
 Camilo autorizó integrar y publicar cambios verificados directamente en

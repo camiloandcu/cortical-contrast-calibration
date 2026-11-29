@@ -5,11 +5,10 @@ Estado: **borrador; no autoriza ejecución científica**. Complementa el
 o reglas. Los [acuerdos y pendientes](05_TEAM_DECISIONS.md) distinguen decisiones
 comunicadas por Camilo de aprobación conjunta. Las tres personas revisan las decisiones científicas.
 
-**Actualización 2026-11-28:** el [MVP del semillero](08_SEMINAR_MVP.md) es una
-entrega descriptiva previa, aprobada por Camilo, con 24 horas de una persona.
-Primero se implementa y verifica; después se prepara la exposición. Su plan y
-aceptación viven en ese archivo. Cubre parte de SD1 y la comunicación previa a
-SD8; no completa SD2–SD7 ni reemplaza las 12 semanas siguientes. La declaración
+**Actualización 2026-11-29:** el [MVP del semillero](08_SEMINAR_MVP.md) es una
+entrega descriptiva previa, aprobada por Camilo, con un tope técnico de 18
+horas. Su plan y aceptación viven en ese archivo. Cubre parte de SD1. El
+protocolo completo conserva sus propias tareas, puertas y calendario. La declaración
 actual de autorización del equipo está en [decisiones](05_TEAM_DECISIONS.md);
 faltan parámetros y revisión identificable del protocolo inferencial revisado.
 
