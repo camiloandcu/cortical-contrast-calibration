@@ -121,7 +121,7 @@ el protocolo inferencial seguirá su aprobación específica antes de resultados
 
 ## Aceptación y revisión con agentes
 
-| Criterio | Evidencia necesaria al día 3 |
+| Criterio | Evidencia necesaria para el cierre técnico |
 |---|---|
 | Procedencia y denominadores | Entrada/versiones identificadas; sumas por grupo/sitio/bin reproducen población; faltantes y filtros explícitos |
 | Estimabilidad correcta, si se incluye | Caso con rango completo; caso deficiente con contraste estimable; caso con contraste no estimable; invariancia ante referencia de sitio y reescalado coherente |
@@ -142,3 +142,35 @@ Si al cierre del bloque 2 no funciona la SVD, retirar los diagnósticos matricia
 del MVP; conservar flujo, grupos y edades con una limitación expresa. Si el bloque 3
 falla reproducción, corregir dentro del bloque y entregar los agregados
 verificados y registrar la aceptación pendiente.
+
+## Evidencia de implementación — 2026-11-29
+
+El [README](../README.md#ejecutar-el-mvp-descriptivo) documenta la ejecución.
+Los archivos generados quedan en `data/derived/seminar_mvp/`. El SHA-256 del
+derivado bilateral de referencia es
+`c869abd3204cb9945b8cdcfc867e9b932fbea326d45ca7e4d62ec293d01692ac`.
+
+| Configuración | n | a0, a1 (años) | Rango de la matriz |
+|---|---:|---:|---:|
+| 68 regiones válidas | 1.027 | 11,6 y 20,0 | 27/27 |
+| Ventana inclusiva [9,51212; 28,26856] | 821 | 12,2 y 18,0 | 27/27 |
+| Sensibilidad anatómica | 773 | 12,4 y 20,9 | 27/27 |
+
+El derivado bilateral contiene 1.035 registros. En las completas, el grupo
+ASD femenino tiene 11 observaciones agrupadas en el bin de a0 y dos en el
+de a1. Los recuentos son cero en 13 de 20 y 19 de 20 sitios respectivamente
+(`endpoint_support.csv`). En las tres matrices Θ es estimable con las
+tolerancias verificadas. La sensibilidad anatómica conserva un sitio con una
+sola persona. La ventana y el filtro producen contrastes con edades y
+poblaciones diferentes. La precisión empírica permanece sin evaluar.
+
+| Criterio | Verificación |
+|---|---|
+| Procedencia | `verify_audit.py` verificó hashes de 2.077 fuentes. El perfilado desde fuentes locales en un clon limpio reconstruyó el derivado byte a byte. |
+| Denominadores | Los agregados reconciliaron flujo, grupos, sitios y bins. Las 240 celdas sitio × grupo de las tres poblaciones históricas coincidieron. |
+| Álgebra | Seis pruebas automatizadas cubren rango, estimabilidad, cambio de referencia y escala, faltantes, bins y la CLI. La revisión independiente recalculó Θ como vector de contraste y el factor Σh² con una parametrización alternativa. |
+| Lectura y trazabilidad | La revisión técnica verificó el alcance descriptivo. El informe señala el sitio con una sola persona y las salidas están vinculadas por las huellas de `summary.json`. |
+| Reproducción | Clon limpio y revisor independiente reprodujeron las salidas. La ejecución por otro integrante del equipo sigue pendiente de aceptación humana. |
+
+Commits de implementación y verificación: `8461689`, `ff058a1`, `d10e63f`,
+`789a5a3`, `3eaeb45`, `6b72a65`.

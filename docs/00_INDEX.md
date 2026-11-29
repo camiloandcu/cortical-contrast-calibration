@@ -1,21 +1,22 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: construir y verificar la auditoría descriptiva ABIDE I.
+Foco actual: entrega técnica de la auditoría descriptiva ABIDE I.
 
 ## Estado y autorización actuales
 
-- Etapa: implementación del MVP descriptivo, autorizada por Camilo.
+- Etapa: MVP descriptivo implementado y verificado. Pendiente la reproducción
+  por otro integrante para la aceptación del equipo.
 - [MVP técnico](08_SEMINAR_MVP.md): tablas, figuras e informe local. La preparación
   de la exposición quedó fuera de esta entrega por decisión de Camilo.
 - [Registro de decisiones](05_TEAM_DECISIONS.md): alcance y pendientes del
   protocolo inferencial.
 - [Revisión adversarial e investigación](review/05_ADVERSARIAL_REVIEW.md):
   correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
-- Evidencia actual: conteos locales reconciliados; revisión independiente
-  **PASS documental y plan**; cinco DOI y un PMID de la revisión comprobados.
-  Verificación del repositorio: 50 archivos, 106 enlaces locales, cero errores.
-  No acredita implementación, calibración ni contacto con GNA.
+- Evidencia: [implementación y verificaciones](08_SEMINAR_MVP.md#evidencia-de-implementación--2026-11-29).
+  [Reproducción desde el README](../README.md#ejecutar-el-mvp-descriptivo).
+- Siguiente acción: el equipo reproduce la auditoría. Camilo decidirá el alcance
+  si quiere abrir un segundo MVP. G1 sigue pendiente para el protocolo inferencial.
 
 ## Modo de entrega
 

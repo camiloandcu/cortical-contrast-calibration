@@ -98,8 +98,9 @@ para elegir una regla. La adquisición de cómputo queda fuera del presupuesto.
 Permitido ahora: compartir el repositorio, reconstruir/verificar fuentes,
 revisar documentos y auditar descriptivamente covariables. Pendiente de G1:
 instalar implementaciones de investigación, ajustar modelos, calibrar el
-generador con ajustes o ejecutar simulaciones. La revisión del 2026-11-28
-prepara documentos y el plan del MVP; no implementa ni acredita SD1 o SD3–SD8.
+generador con ajustes o ejecutar simulaciones. El MVP implementa la parte
+descriptiva de SD1; la aceptación conjunta y la decisión de elegibilidad siguen
+pendientes.
 La auditoría descriptiva propuesta no se presenta como regla de calibración
 validada. Una regla predictiva general requerirá variar y reservar diseños,
 además de los escenarios actuales; véase §4 de la propuesta.
