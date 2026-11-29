@@ -108,7 +108,7 @@ def concentration(rows, h):
     ]
 
 
-def audit_cohort(cohort, display_sites):
+def audit_cohort(cohort, display_sites, *, fixed_ages=None):
     rows = [row for row in cohort if not any(row.missing())]
     counts = Counter(row.site for row in rows)
     result = {
@@ -117,7 +117,7 @@ def audit_cohort(cohort, display_sites):
         "site_counts": dict(sorted(counts.items())),
         "singleton_sites": sorted(site for site, n in counts.items() if n == 1),
         "status": "no_complete_covariates",
-        "ages": None,
+        "ages": list(map(float, fixed_ages)) if fixed_ages is not None else None,
         "age_center": None,
         "age_scale": None,
         "site_weights": {},
@@ -128,17 +128,23 @@ def audit_cohort(cohort, display_sites):
         "diagnostics": [],
     }
     if not rows:
-        return result, [], []
+        support = endpoint_support(rows, display_sites, fixed_ages) if fixed_ages is not None else []
+        return result, support, []
     ages = sorted(row.age for row in rows)
-    endpoints = tuple(percentile(ages, p).quantize(Decimal("0.1")) for p in (25, 75))
+    endpoints = fixed_ages
+    if endpoints is None:
+        endpoints = tuple(percentile(ages, p).quantize(Decimal("0.1")) for p in (25, 75))
     values = np.array([float(age) for age in ages])
     weights = {site: counts[site] / len(rows) for site in sorted(counts)}
-    center, scale = float(values.mean()), float(values.std(ddof=0))
+    center = float(values.mean())
+    # A fixed contrast can still be queried after all observed ages become equal.
+    # Using a unit scale keeps the parameterization defined for the rank test.
+    scale = float(values.std(ddof=0)) if ages[0] != ages[-1] else 1.0
     reference = next(iter(weights))
     result.update(ages=list(map(float, endpoints)), age_center=center, age_scale=scale,
                   site_weights=weights, reference_site=reference)
     support = endpoint_support(rows, display_sites, endpoints)
-    if endpoints[0] == endpoints[1] or scale == 0:
+    if endpoints[0] == endpoints[1]:
         result["status"] = "degenerate_contrast"
         return result, support, []
     matrix, contrast, columns = design_and_contrast(rows, endpoints, center, scale, weights, reference)
