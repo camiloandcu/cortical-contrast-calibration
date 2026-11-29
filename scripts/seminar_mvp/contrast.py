@@ -139,7 +139,9 @@ def audit_cohort(cohort, display_sites, *, fixed_ages=None):
     center = float(values.mean())
     # A fixed contrast can still be queried after all observed ages become equal.
     # Using a unit scale keeps the parameterization defined for the rank test.
-    scale = float(values.std(ddof=0)) if ages[0] != ages[-1] else 1.0
+    scale = float(values.std(ddof=0))
+    if scale == 0 and fixed_ages is not None and endpoints[0] != endpoints[1]:
+        scale = 1.0
     reference = next(iter(weights))
     result.update(ages=list(map(float, endpoints)), age_center=center, age_scale=scale,
                   site_weights=weights, reference_site=reference)
