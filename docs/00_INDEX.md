@@ -15,8 +15,12 @@ Foco actual: entrega técnica de la auditoría descriptiva ABIDE I.
   correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
 - Evidencia: [implementación y verificaciones](08_SEMINAR_MVP.md#evidencia-de-implementación--2026-11-29).
   [Reproducción desde el README](../README.md#ejecutar-el-mvp-descriptivo).
-- Siguiente acción: el equipo reproduce la auditoría. Camilo decidirá el alcance
-  si quiere abrir un segundo MVP. G1 sigue pendiente para el protocolo inferencial.
+- Publicación pendiente. La sesión activa de Codex rechazó el push a `main`
+  con la regla anterior. El ajuste local ya pasó las comprobaciones en disco.
+  [Codex carga estas reglas al iniciar](https://learn.chatgpt.com/docs/agent-configuration/rules#create-a-rules-file).
+- Siguiente acción: reiniciar Codex y publicar los commits verificados de `main`.
+  Otro integrante debe reproducir la auditoría para la aceptación del equipo.
+  Un segundo MVP requiere definir su alcance. G1 sigue pendiente para el protocolo inferencial.
 
 ## Modo de entrega
 
