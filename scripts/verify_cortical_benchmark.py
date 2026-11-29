@@ -12,7 +12,7 @@ import scipy
 if __package__ in (None, ""):
     path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts.cortical_benchmark.controls import run_controls
+from scripts.cortical_benchmark.controls import run_controls, source_checksums
 from scripts.cortical_benchmark.design import read_abide
 
 
@@ -40,6 +40,7 @@ def main():
         source_sha256=source,
         phase="control",
         protocol_revision="5a349d4",
+        core_sha256=source_checksums(),
         regions=regions,
         versions={"Python": platform.python_version(), "NumPy": np.__version__,
                   "SciPy": scipy.__version__},

@@ -1,11 +1,21 @@
 """Inspectable parametric location/scale ComBat with bounded iteration."""
 
+from dataclasses import dataclass
+
 import numpy as np
 
 from .models import FitFailure, ols, require_full_rank, validate_outcomes
 
 
-def harmonize(outcome, matrix, sites, *, max_iterations=200):
+@dataclass(frozen=True)
+class CombatFit:
+    adjusted: np.ndarray
+    location: np.ndarray
+    variance: np.ndarray
+    iterations: int
+
+
+def fit_combat(outcome, matrix, sites, *, max_iterations=200):
     validate_outcomes(outcome, len(sites))
     require_full_rank(matrix)
     membership = np.eye(len(np.bincount(sites)))[sites]
@@ -39,7 +49,7 @@ def harmonize(outcome, matrix, sites, *, max_iterations=200):
     a_prior = 2 + delta_mean**2 / delta_var
     b_prior = delta_mean * (a_prior - 1)
     gamma, delta = gamma_hat, delta_hat
-    for _ in range(max_iterations):
+    for iteration in range(1, max_iterations + 1):
         weight = counts * tau_squared
         gamma_next = (weight * gamma_hat + delta * gamma_bar) / (weight + delta)
         ss = within_ss + counts * (gamma_hat - gamma_next) ** 2
@@ -53,12 +63,16 @@ def harmonize(outcome, matrix, sites, *, max_iterations=200):
         if max(location_change, scale_change) <= 1e-8:
             adjusted = ((standardized - gamma[sites]) / np.sqrt(delta[sites])) * scale + center
             validate_outcomes(adjusted, len(sites))
-            return adjusted
+            return CombatFit(adjusted, gamma, delta, iteration)
     raise FitFailure("combat_max_iterations")
+
+
+def harmonize(outcome, matrix, sites, *, max_iterations=200):
+    return fit_combat(outcome, matrix, sites, max_iterations=max_iterations).adjusted
 
 
 def estimate(outcome, design, method):
     protected, _ = design.protection(method)
-    adjusted = harmonize(outcome, protected, design.sites)
+    fit = fit_combat(outcome, protected, design.sites)
     contrast = design.contrast[:, :design.x.shape[1]]
-    return ols(design.x, adjusted, contrast)[2]
+    return ols(design.x, fit.adjusted, contrast)[2], fit

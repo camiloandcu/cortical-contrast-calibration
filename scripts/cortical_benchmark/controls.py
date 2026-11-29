@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 from hashlib import sha256
 from importlib.metadata import version
 from io import StringIO
+from pathlib import Path
 
 import numpy as np
 from scipy.stats import t
@@ -16,6 +17,15 @@ from .design import SHORT, WIDE, build_design
 from .generation import SIGNS, create_scenario, derive_seed, fit_reference, generator
 from .inference import METHODS, bootstrap_intervals, bootstrap_study
 from .models import REGIONS, ALPHAS, FitFailure, gls, ols, require_full_rank
+
+
+def source_checksums():
+    scripts = Path(__file__).resolve().parents[1]
+    core = [scripts / "cortical_benchmark" / f"{name}.py" for name in
+            ("combat", "controls", "design", "generation", "inference", "models")]
+    shared = [scripts / "seminar_mvp" / f"{name}.py" for name in ("cohorts", "contrast")]
+    return {str(path.relative_to(scripts)): sha256(path.read_bytes()).hexdigest()
+            for path in (*core, *shared)}
 
 
 def check(condition, label):
@@ -144,7 +154,7 @@ def generator_controls(population, outcome, compare_upstream=False):
     check(np.all(failed.status == "max_iterations") and np.isnan(failed.estimate.point).all(),
           "GLS convergence failure is explicit")
     result = dict(reference_successful_regions=int(np.sum(fitted.status == "ok")),
-                  reference_iterations=fitted.iterations,
+                  reference_iterations=int(fitted.iterations.max()),
                   reference_scale_bound_alerts=int(np.sum(fitted.active_bounds)),
                   reference_factor_sha256=sha256(reference.factor.astype("<f8").tobytes()).hexdigest(),
                   bootstrap_control_attempts=len(boot.points),

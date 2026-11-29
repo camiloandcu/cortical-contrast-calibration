@@ -119,6 +119,16 @@ class CorticalBenchmarkTest(unittest.TestCase):
         self.assertTrue(np.isfinite(result.observed.point[0, :, 1:]).all())
         self.assertTrue(np.isfinite(result.observed.conventional[0, :, :, 1:]).all())
         self.assertTrue(np.isnan(result.points).all())
+        self.assertTrue(np.all(result.status == "not_attempted"))
+
+    def test_bootstrap_keeps_convergence_and_site_parameters_for_each_fit(self):
+        result = bootstrap_study(self.design, self.y, "control", "A04", 1, 3)
+        self.assertEqual(result.status.shape, (3, 3, 68))
+        self.assertTrue(np.all(result.status == "ok"))
+        self.assertTrue(np.all(result.iterations > 0))
+        self.assertEqual(result.site_variance.shape, (3, 3, 3, 68))
+        self.assertTrue(np.all(result.site_variance > 0))
+        self.assertTrue(np.isfinite(result.site_location).all())
 
 
 if __name__ == "__main__":

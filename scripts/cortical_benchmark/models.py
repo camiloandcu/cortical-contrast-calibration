@@ -38,7 +38,8 @@ class GLSFit:
     site_variance: np.ndarray
     status: np.ndarray
     active_bounds: np.ndarray
-    iterations: int
+    iterations: np.ndarray
+    coefficients: np.ndarray
 
 
 def require_full_rank(matrix):
@@ -86,6 +87,7 @@ def gls(matrix, outcome, contrasts, sites, *, max_iterations=200):
     variances = np.full((len(counts), REGIONS), np.nan)
     se = np.full((len(contrasts), REGIONS), np.nan)
     active_bounds = np.zeros(REGIONS, dtype=bool)
+    iterations = np.zeros(REGIONS, dtype=int)
     remaining = np.flatnonzero(status == "max_iterations")
     current = np.broadcast_to(initial_scale, variances.shape).copy()
 
@@ -95,10 +97,10 @@ def gls(matrix, outcome, contrasts, sites, *, max_iterations=200):
                      for site in range(len(counts))])
     cross = np.stack([matrix[sites == site].T @ outcome[sites == site]
                       for site in range(len(counts))])
-    iterations = 0
-    for iterations in range(1, max_iterations + 1):
+    for iteration in range(1, max_iterations + 1):
         if not remaining.size:
             break
+        iterations[remaining] = iteration
         weights = 1 / current[:, remaining]
         precision = np.einsum("sr,spq->rpq", weights, gram)
         rhs = np.einsum("sr,spr->rp", weights, cross[:, :, remaining])
@@ -129,4 +131,4 @@ def gls(matrix, outcome, contrasts, sites, *, max_iterations=200):
             precision, np.broadcast_to(contrasts.T, (valid.sum(), *contrasts.T.shape)))
         se[:, valid] = np.sqrt(np.einsum("qp,rpq->qr", contrasts, transformed))
     return GLSFit(Estimate(contrasts @ beta, se), matrix @ beta,
-                  variances, status, active_bounds, iterations)
+                  variances, status, active_bounds, iterations, beta)
