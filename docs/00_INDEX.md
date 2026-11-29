@@ -18,6 +18,9 @@ Foco actual: robustez del contraste por edad y sitio en ABIDE I.
   [Reproducción desde el README](../README.md#ejecutar-el-mvp-descriptivo).
 - El primer MVP ya está en `origin/main`. Los resultados del segundo MVP
   y la evidencia de verificación están en el [plan de robustez](09_DESIGN_ROBUSTNESS_MVP.md#resultados-y-verificación).
+- Publicación del segundo MVP pendiente. La sesión de Codex volvió a bloquear
+  el push a `main` con la regla de inicio. Los commits verificados quedaron
+  en `main` local.
 - Siguiente acción científica. El equipo reproduce los resultados y discute
   si comparar edades más cercanas responde una pregunta útil. G1 sigue
   pendiente para el protocolo inferencial.
