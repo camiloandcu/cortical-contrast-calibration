@@ -60,6 +60,32 @@ fijas las edades dentro de cada configuración. Las ventanas y los criterios
 operativos se fijaron antes de generar resultados. El equipo conserva la
 decisión sobre una futura comparación y el alcance inferencial sigue sujeto a G1.
 
+## Decisión técnica de G1 tras el MVP 3
+
+Camilo aprobó cerrar el MVP 3 y encargar la decisión técnica de G1. La
+decisión es **avanzar a revisión conjunta del protocolo y mantener cerrada
+la autorización de ejecución**. Se apoya en la
+[auditoría de bases y retiradas](10_AGE_BASIS_MVP.md#resultados-para-la-decisión-técnica-de-g1).
+Se conserva el requisito de revisión explícita por los tres integrantes.
+
+| Componente | Decisión técnica para revisión |
+|---|---|
+| Núcleo simulado | Mantener Θ con 11,6 y 20,0 años en la cohorte completa como diseño observado de escasez. Usar pesos totales de sitio en cada diseño. Conservar el control balanceado artificial del protocolo. |
+| Forma de la edad | Usar base lineal en el núcleo y la base cuadrática jerárquica como sensibilidad ante mala especificación. El MVP verifica propiedades de la matriz; la cobertura de ambas bases queda para la evaluación. |
+| Contraste corto | Llevar 13,5 y 17,3 años a discusión como pregunta distinta. Para este par, preferir la cohorte completa como primera candidata a evaluar. Mantener P20–P80 como sensibilidad de población, con las mismas edades si se comparan ambas directamente. El bloque D del benchmark debe congelar su objetivo propio antes de ejecutar. |
+| Rama empírica | Mantenerla descriptiva hasta acordar la relevancia de 3,8 años y una regla de elegibilidad. La ventana sigue sin cumplir el mínimo del MVP 2. Para el contraste amplio, una retirada vacía una celda agrupada. |
+| Comparadores y regiones | Mantener E1, H0 y H1 con 68 regiones en armonización EB. Evaluar primero los tres contrastes regionales preespecificados en §8. Fijar e inspeccionar matrices protegidas y comparadores antes del piloto. |
+| Piloto y evaluación | Conservar R=30 por cada una de las cuatro primeras celdas observadas de A para verificar estabilidad y coste local. Mantener el presupuesto actual de USD 0. Confirmar B técnico, tope de cómputo, grilla reservada y tolerancias antes de autorizar ejecución y congelar R/B de evaluación después del piloto. |
+
+Para cerrar G1, registrar la revisión de los tres integrantes contra una misma
+revisión del plan. Queda por acordar la relevancia científica del contraste
+corto, la regla de elegibilidad, el bloque D y sus edades/pesos, las condiciones
+reservadas, la implementación inspeccionable, los criterios de inferencia y el
+presupuesto efectivo. La autorización del MVP 3 permite la auditoría de
+covariables. Ajustes sobre grosor, instalación de implementaciones de
+investigación, calibración del generador y simulaciones siguen sujetos a G1
+y al plan de ejecución aprobado.
+
 ## Registro histórico de acuerdos y preparación
 
 ## Acuerdos comunicados por Camilo

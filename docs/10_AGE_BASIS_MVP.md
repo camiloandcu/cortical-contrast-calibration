@@ -44,3 +44,27 @@ que ambas bases comparten filas y edades, recalcular una comparación con
 otra parametrización, comprobar casos sintéticos donde la base lineal es
 estimable y la cuadrática puede fallar, y reproducir las salidas del tercer
 MVP y de ambos MVP previos en un clon limpio.
+
+## Resultados para la decisión técnica de G1
+
+| Población y edades (años) | n | Lineal | Cuadrática | Razón cuadrática/lineal |
+|---|---:|---:|---:|---:|
+| Completa, 13,5 y 17,3 | 1.027 | 0,00997 | 0,02248 | 2,25 |
+| P20–P80, 13,5 y 17,3 | 534 | 0,15109 | 0,23821 | 1,58 |
+| Completa, 11,6 y 20,0 | 1.027 | 0,04872 | 0,10092 | 2,07 |
+
+Los valores son factores de varianza bajo errores independientes de varianza
+unitaria. Las tres configuraciones tienen rango 27/27 con la base lineal y
+31/31 con la cuadrática. Ambas bases mantienen estimabilidad con las tres
+tolerancias en las 60 retiradas. A edades cortas, ambas poblaciones conservan
+soporte agrupado en las ocho celdas tras cada retirada. En el control amplio,
+retirar CALTECH deja una celda agrupada vacía.
+
+Para la misma comparación corta, el factor de la ventana es 15,15 veces el de
+la cohorte completa con la base lineal y 10,60 veces con la cuadrática. La
+menor razón cuadrática/lineal dentro de la ventana describe su sensibilidad
+relativa a añadir curvatura. Los niveles absolutos dependen de las filas
+disponibles. Los factores no miden precisión empírica.
+
+La [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
+registra la recomendación y los pendientes de aprobación.

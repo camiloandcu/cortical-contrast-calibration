@@ -185,6 +185,23 @@ archivos. Usar otra ruta de salida para repetir, como en el primer MVP.
 Las reglas de decisión y la evidencia viven en el
 [plan de robustez](docs/09_DESIGN_ROBUSTNESS_MVP.md).
 
+## Ejecutar el MVP de forma de la edad
+
+Con el mismo derivado y entorno del [MVP descriptivo](#ejecutar-el-mvp-descriptivo),
+ejecutar desde la raíz del repositorio:
+
+```bash
+python scripts/build_age_basis_mvp.py \
+  --input data/derived/abide1_freesurfer_thickness.csv \
+  --output data/derived/age_basis_mvp
+```
+
+Abrir `data/derived/age_basis_mvp/report.html`. Las cuatro tablas conservan
+pares de bases, diagnósticos, soporte y concentración agregados. El resumen
+JSON registra resultados por tolerancia y huellas de salida. Usar una
+carpeta nueva para repetir la ejecución. Las [reglas y resultados](docs/10_AGE_BASIS_MVP.md)
+se vinculan con la decisión técnica de G1.
+
 ## Reutilización y atribución
 
 Las referencias y condiciones de terceros se conservan en el índice y la guía

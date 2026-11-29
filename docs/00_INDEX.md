@@ -1,29 +1,22 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Camilo y dos integrantes del equipo.
-Foco actual: robustez del contraste por edad y sitio en ABIDE I.
+Foco actual: decisión técnica de G1 tras la auditoría de la forma de la edad.
 
 ## Estado y autorización actuales
 
-- Etapa: MVP descriptivo y [MVP de robustez](09_DESIGN_ROBUSTNESS_MVP.md)
-  implementados. Pendiente la reproducción por otro integrante para la
-  aceptación del equipo.
-- [MVP técnico](08_SEMINAR_MVP.md): tablas, figuras e informe local. La preparación
-  de la exposición quedó fuera de esta entrega por decisión de Camilo.
-- [Registro de decisiones](05_TEAM_DECISIONS.md): alcance y pendientes del
-  protocolo inferencial.
-- [Revisión adversarial e investigación](review/05_ADVERSARIAL_REVIEW.md):
-  correcciones de estimabilidad, límites predictivos y antecedentes adicionales.
-- Evidencia: [implementación y verificaciones](08_SEMINAR_MVP.md#evidencia-de-implementación--2026-11-29).
-  [Reproducción desde el README](../README.md#ejecutar-el-mvp-descriptivo).
-- El primer MVP ya está en `origin/main`. Los resultados del segundo MVP
-  y la evidencia de verificación están en el [plan de robustez](09_DESIGN_ROBUSTNESS_MVP.md#resultados-y-verificación).
-- Publicación del segundo MVP pendiente. La sesión de Codex volvió a bloquear
-  el push a `main` con la regla de inicio. Los commits verificados quedaron
-  en `main` local.
-- Siguiente acción científica. El equipo reproduce los resultados y discute
-  si comparar edades más cercanas responde una pregunta útil. G1 sigue
-  pendiente para el protocolo inferencial.
+- Etapa: tres MVP descriptivos implementados. El
+  [MVP de forma de la edad](10_AGE_BASIS_MVP.md) complementa los MVP de
+  [soporte](08_SEMINAR_MVP.md) y [robustez por sitio](09_DESIGN_ROBUSTNESS_MVP.md).
+- La [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3)
+  recomienda pasar a revisión conjunta. La autorización inferencial sigue
+  pendiente del acuerdo de los tres integrantes.
+- Evidencia, archivos y reproducción en el [README](../README.md#ejecutar-el-mvp-de-forma-de-la-edad).
+  Cuestiones de novedad y transporte en la [revisión adversarial](review/05_ADVERSARIAL_REVIEW.md).
+- El primer MVP está en `origin/main`. Queda pendiente publicar los MVP 2 y 3.
+  La sesión de Codex bloqueó el push a `main` con la regla de inicio.
+- Siguiente acción. Reproducción por otro integrante y revisión conjunta de
+  relevancia del contraste corto, plan de ejecución y parámetros de G1.
 
 ## Modo de entrega
 
