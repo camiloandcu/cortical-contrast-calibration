@@ -7,7 +7,7 @@ context: |
   docs/05_TEAM_DECISIONS.md owns approvals; docs/06_SCIENTIFIC_DEVELOPMENT_PLAN.md
   owns scientific work items and dependencies. Read the relevant source sections.
   One executable work item per change; preserve SD1-SD8 identifiers.
-  Starting a work item authorizes proposal generation only. Stop for human review.
+  Starting an OpenSpec proposal authorizes planning only. Stop for human review.
   Research implementation, fitted models, calibration and simulations require G1
   and explicit execution-plan approval by all three investigators. Never infer votes.
   Retain the scientific constraints in AGENTS.md and docs/03_REFINED_PROPOSAL.md.
@@ -30,7 +30,7 @@ rules:
     - Trace requirements to proposal acceptance criteria; do not invent scientific results.
   tasks:
     - Map each task to acceptance IDs and planned verification evidence.
-    - Separate implementation checks, human scientific acceptance, sync/archive and merge gates.
+    - Separate implementation checks, human scientific acceptance and any agreed spec sync/archive.
     - Keep tasks unchecked until actually completed; list unresolved approval gates explicitly.
 
 operations:

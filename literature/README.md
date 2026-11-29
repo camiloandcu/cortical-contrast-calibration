@@ -2,6 +2,14 @@
 
 Comprobación: **2026-10-11**. Decisión que apoya: determinar si una evaluación de recuperación y calibración de interacciones de grosor cortical en un diseño multicéntrico desbalanceado merece desarrollo. Población: personas autistas y controles; modalidad: T1/grosor cortical regional; dataset de trabajo: ABIDE I PCP. Esta es una revisión dirigida, no una búsqueda sistemática exhaustiva.
 
+**Complemento comprobado el 2026-11-28:** revisión rápida para corregir la
+propuesta y delimitar un MVP descriptivo del semillero. Pregunta, consultas,
+criterios, límites y localizadores están en la [revisión actual](../docs/review/05_ADVERSARIAL_REVIEW.md).
+Se añadieron Bridgeford 2025, Morris 2019 y Jaramillo-Jimenez 2024; Li y Sun
+recibieron comprobación complementaria. No constituye una actualización
+exhaustiva del resto de la biblioteca ni demuestra novedad. La conexión con
+GNA está documentada; el interés del grupo permanece desconocido.
+
 ## Archivos y convenciones
 
 - `papers.csv`: fuentes primarias, DOI, pregunta, población/modalidad, métodos, resultados documentados, limitaciones y relación con esta propuesta. `verification_level` distingue texto completo abierto, resumen/ficha y texto primario indexado cuya apertura falló. Un hallazgo indexado no verifica los suplementos.
@@ -35,7 +43,7 @@ Se detectaron también preprints 2026 de Psy-ShareD, Tensor-ComBat, Robust-ComBa
 
 ## Límites de la conclusión de novedad
 
-La preservación de interacciones ya se configura mediante fórmulas/matrices de diseño. El desbalance por sexo, la mala especificación y la incertidumbre de dos etapas ya tienen antecedentes. La aportación candidata debe ser **una evaluación conjunta de estimandos de interacción definidos en soporte común, con diseño ABIDE observado, verdad simulada y cobertura de todo el procedimiento**. No se encontró una réplica exacta de ese conjunto en las fuentes inspeccionadas; esa ausencia es una señal para revisión adicional, no una prueba de novedad. No hay garantía de publicación ni un resultado biológico obtenido.
+La preservación de interacciones ya se configura mediante fórmulas/matrices de diseño. El desbalance por sexo, la mala especificación, la incertidumbre de dos etapas y la abstención ante solapamiento insuficiente ya tienen antecedentes. La aportación candidata debe ser **una evaluación específica de un contraste condicionado al diseño ABIDE, con verdad simulada y cobertura de todo el procedimiento**. La auditoría descriptiva por sí sola no demuestra esa contribución ni permite garantizar calibración. No se encontró una réplica exacta del conjunto en las fuentes inspeccionadas; esa ausencia no prueba novedad. No hay garantía de publicación ni un resultado biológico obtenido.
 
 ## Comprobación adicional del antecedente cercano
 

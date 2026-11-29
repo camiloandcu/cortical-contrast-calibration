@@ -19,22 +19,28 @@ requieren archivos personales ni habilidades de la máquina de Camilo.
 
 ## Flujo por tarea
 
-1. Revisar juntos el objetivo y asignar un ejecutor temporal; no editar los
-   mismos archivos desde varias sesiones.
-2. Crear una rama corta, por ejemplo `docs/support-review` o `feat/design-audit`.
-3. Mantener cambios pequeños. Usar commits como `docs: clarify support policy`.
-4. Verificar el repositorio; si se cambiaron datos o scripts descriptivos,
-   reconstruir y verificar la auditoría local. Revisar `git diff` y
-   `git diff --cached --name-only` antes de publicar.
-5. Abrir una PR con problema, cambio, comprobaciones y decisiones pendientes.
-   Los tres revisan las decisiones científicas; registrar el acuerdo sin
-   inventar votos. La ejecución requiere además las puertas del protocolo.
-6. Actualizar el estado de la tarea/decisión con commit, PR, verificación y
-   trabajo restante antes de cambiar de sesión.
+1. Ubicar el entregable en el [índice](00_INDEX.md) o el plan correspondiente.
+   Para un alcance sustancial nuevo, acordar objetivo, límite y criterios de
+   aceptación una vez. Asignar un ejecutor temporal cuando coincidan sesiones.
+2. Actualizar `main` con `git pull --ff-only` en un árbol limpio. Trabajar con
+   cambios pequeños y commits como `docs: clarify support policy`. Usar una
+   rama si conviene aislar trabajo en paralelo, y una PR si facilita revisión.
+3. Revisar el diff y qué archivos se publican. Ejecutar
+   `python3 scripts/verify_repository.py`. Si cambian datos o scripts
+   descriptivos, reconstruir y ejecutar `python3 scripts/verify_audit.py`.
+4. Publicar el cambio verificado con `git push origin main` o integrar su PR.
+   Si la rama remota avanzó, integrar los cambios sin forzar el push y repetir
+   las comprobaciones afectadas.
+5. Registrar el resultado, las comprobaciones y la próxima acción en el
+   documento que ya lleva el entregable. OpenSpec se usa cuando se pide
+   explícitamente o se acuerda para un cambio que lo amerite.
 
-La creación, publicación o actualización de ramas protegidas requiere la
-autorización explícita del usuario. La rama de preparación inicial puede ser
-la rama predeterminada hasta que se acuerde crear `main` y sus reglas.
+Las decisiones científicas se revisan entre los tres investigadores mediante
+un diff, reunión o PR. Registrar el acuerdo y la revisión en
+[decisiones](05_TEAM_DECISIONS.md). Antes de compartir la demostración, una
+persona distinta de quien la ejecutó revisa los agregados, su interpretación
+y la reproducción prevista en el plan. G1 y el plan de ejecución requieren
+aprobación conjunta antes de implementar la investigación inferencial.
 
 ## Datos y Colab
 

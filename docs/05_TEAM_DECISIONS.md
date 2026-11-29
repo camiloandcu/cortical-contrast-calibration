@@ -1,14 +1,50 @@
 # Acuerdos del equipo y decisiones pendientes
 
-Registro: 2026-10-17. Las decisiones comunicadas por Camilo se distinguen de
+Registro inicial: 2026-10-17; actualización vigente: **2026-11-28**.
+Las decisiones comunicadas por Camilo se distinguen de
 la aprobación conjunta del protocolo por las tres personas. Consumidores:
 investigadores y sus agentes; permite saber qué ejecutar y dónde detenerse.
 
 Nombre de trabajo: **Calibración de contrastes corticales**. Se usa este nombre
 o «esta propuesta» en los documentos, evitando las etiquetas internas anteriores.
-Nombre previsto para GitHub: `cortical-contrast-calibration`; publicación
-explícitamente autorizada por Camilo, bloqueada por el guard del entorno.
-La carpeta local conserva su ruta actual.
+Repositorio público en GitHub: [cortical-contrast-calibration](https://github.com/camiloandcu/cortical-contrast-calibration).
+El [índice](00_INDEX.md#modo-de-entrega) registra el modo Showcase y el alcance
+de la autorización de publicación. La carpeta local conserva su ruta actual.
+
+## Acuerdo para el semillero — 2026-11-28
+
+Camilo aprobó explícitamente: “Apruebo ese alcance documental y el plan de MVP”.
+El alcance presentado comprende revisión científica adversarial, actualización
+de bibliografía/registros y [MVP descriptivo de 24 horas](08_SEMINAR_MVP.md),
+con protocolo completo como continuación, sin crear un cambio de OpenSpec.
+La [revisión actual](review/05_ADVERSARIAL_REVIEW.md) identifica las correcciones
+y sus límites; el dictamen de octubre se conserva como antecedente histórico.
+
+| Tema | Decisión comunicada | Alcance y pendiente |
+|---|---|---|
+| Presentación | Semilleristas y profesores; 10 minutos + 2 de preguntas; rigor y aplicabilidad | Sin límite formal de diapositivas; usar seis más apéndice como propuesta de claridad |
+| Capacidad | Una persona, 4 días × 6 horas, con agentes; los tres preparan exposición | 24 horas del ejecutor incluyen revisión y ensayo, sin suponer programación adicional de los demás |
+| Interlocutor | John Fredy Ochoa Gómez; GNA, línea de neuroimagen | Se busca orientación y reunión de continuidad; ningún contacto, aval ni acceso interno acordado |
+| Secuencia | Primero desarrollar y verificar MVP; después presentar | Cierre técnico día 3; día 4 Canva y ensayo, sin resultados inventados |
+| Entrega actual | Revisión documental y plan de MVP aprobados | No equivale a implementación terminada, reproducción o nueva aprobación estadística de parámetros |
+| Calendario | Presentación el jueves | Fecha exacta supuesta 2026-12-03; jornadas 2026-11-29 a 2026-12-02, pendiente de confirmar |
+| Plantilla | Existe formato en Canva que el equipo puede compartir | No recibido; no se accedió a Canva ni se creó una presentación externa |
+
+Camilo también comunicó que “sí existe aprobación para lo que necesites” al
+preguntar por autorización del equipo. Se registra esa declaración sin inventar
+revisiones o votos de otras personas. La autorización concreta utilizada en esta
+entrega es documental y de planificación descriptiva. La configuración final de
+G1, sus parámetros y la autorización específica del piloto inferencial deben
+quedar vinculadas a una revisión identificable antes de ejecutar ese protocolo;
+no se presume que los valores revisados aquí ya fueron aceptados conjuntamente.
+
+El plan del semillero es una entrega previa; no sustituye el objetivo Θ ni
+comprime el plan completo de tres meses. Su implementación descriptiva es la
+siguiente acción dentro del alcance acordado; cualquier ampliación inferencial
+conserva sus puertas. Estado y evidencia de implementación se registrarán en
+el plan del MVP, sin crear un cambio OpenSpec para esta entrega documental.
+
+## Registro histórico de acuerdos y preparación
 
 ## Acuerdos comunicados por Camilo
 
@@ -22,7 +58,7 @@ La carpeta local conserva su ruta actual.
 | Comparadores | Mantener E1 GLS, H0/H1 ComBat e incertidumbre de todo el procedimiento | Misma población, modelo final y 68 regiones EB |
 | Regiones y tolerancias | Conservar las tres regiones y criterios propuestos como base de aprobación estadística conjunta | No sustituir la revisión estadística por este registro |
 | Empírico | Sensibilidad secundaria condicionada a soporte; sin afirmaciones anatómicas confirmatorias | Θ, C̄ o solo auditoría según elegibilidad |
-| Organización | Las tres personas revisan todo conjuntamente | No hay responsables exclusivos por disciplina; asignar solo ejecutor temporal por tarea |
+| Organización | Las tres personas revisan las decisiones científicas conjuntamente | No hay responsables exclusivos por disciplina; asignar solo ejecutor temporal por tarea |
 | Plazo y recursos | Tres meses; Colab gratuito disponible para cada integrante, sin presupuesto de compra autorizado | Medir capacidad efectiva; no asumir cuotas diarias garantizadas |
 | Autorización actual | Preparar/publicar el paquete y planificar; auditoría descriptiva ya autorizada | No instalar ni ejecutar modelos/simulaciones de investigación todavía |
 
@@ -42,8 +78,8 @@ La carpeta local conserva su ruta actual.
 
 ## Registro de revisión conjunta
 
-No inventar nombres, votos ni aprobaciones. Cada integrante agrega su revisión
-en la PR correspondiente; el acuerdo se resume aquí con fecha y commit.
+No inventar nombres, votos ni aprobaciones. Cada integrante deja constancia de su revisión por el medio acordado.
+El acuerdo se resume aquí con fecha y commit.
 
 | Integrante | Revisión del plan científico | Aprobación del piloto |
 |---|---|---|
@@ -75,9 +111,8 @@ publicación». El guard personal `publishing` volvió a bloquear antes de ejecu
 autorización recibida. No se creó el remoto ni se subió contenido. Acción preparada: crear
 `camiloandcu/cortical-contrast-calibration` público y subir únicamente `setup/public-repository`.
 Reversión posible: hacerlo privado o eliminarlo, sin retirar copias ajenas.
-No reintentar bajo otra forma para eludir el guard. Pendiente: resolver el
-bloqueo del entorno; la autorización del usuario ya está recibida. `main` no se
-crea ni actualiza sin autorización explícita.
+No reintentar bajo otra forma para eludir el guard. El remoto se publicó posteriormente. La autorización vigente para trabajar
+en `main` está en el índice.
 
 ## Flujo de propuestas OpenSpec
 
@@ -97,11 +132,11 @@ Evidencia: prueba temporal de los cuatro artefactos, carga de reglas del proyect
 y validación estricta correctas. La verificación del repositorio y del clon limpio
 se registra en la PR. No se probó la interfaz de los editores ni una instalación
 Windows; la detección de habilidades requiere abrir/reiniciar el workspace.
-Pendiente: revisión humana de esta configuración y las aprobaciones científicas
-ya indicadas. Aceptación, sync/archive y merge no se ejecutan automáticamente.
+El setup quedó integrado en `main`. Las aprobaciones científicas pendientes
+constan arriba.
 
 Entrega del setup: commit `faf2b18`, rama subida y
-[PR #1 lista para revisión](https://github.com/camiloandcu/cortical-contrast-calibration/pull/1).
+[PR #1 integrada](https://github.com/camiloandcu/cortical-contrast-calibration/pull/1).
 Repositorio y clon limpio: 48 archivos, 90 enlaces locales, cero errores;
 CLI global reconoce contexto y cambios sin dependencias npm locales. Allowlist
-verificada con rutas permitidas y casos negativos. No se modificó `main`.
+verificada con rutas permitidas y casos negativos.

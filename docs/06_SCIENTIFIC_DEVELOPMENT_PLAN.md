@@ -3,7 +3,15 @@
 Estado: **borrador; no autoriza ejecución científica**. Complementa el
 [protocolo](03_REFINED_PROPOSAL.md), sin reemplazar sus fórmulas, escenarios
 o reglas. Los [acuerdos y pendientes](05_TEAM_DECISIONS.md) distinguen decisiones
-comunicadas por Camilo de aprobación conjunta. Las tres personas revisan todo.
+comunicadas por Camilo de aprobación conjunta. Las tres personas revisan las decisiones científicas.
+
+**Actualización 2026-11-28:** el [MVP del semillero](08_SEMINAR_MVP.md) es una
+entrega descriptiva previa, aprobada por Camilo, con 24 horas de una persona.
+Primero se implementa y verifica; después se prepara la exposición. Su plan y
+aceptación viven en ese archivo. Cubre parte de SD1 y la comunicación previa a
+SD8; no completa SD2–SD7 ni reemplaza las 12 semanas siguientes. La declaración
+actual de autorización del equipo está en [decisiones](05_TEAM_DECISIONS.md);
+faltan parámetros y revisión identificable del protocolo inferencial revisado.
 
 Objetivo operativo: en tres meses producir una evaluación reproducible de
 elegibilidad y calibración del contraste Θ o una conclusión de inviabilidad
@@ -14,7 +22,7 @@ utilidad demostradas; no son entregables garantizados.
 
 | Pregunta | Entradas verificadas | Trabajo previsto | Decisión apoyada |
 |---|---|---|---|
-| ¿El diseño sostiene el contraste? | Edad, sexo/diagnóstico codificados, sitio e identificadores ABIDE I | W=[X,Z], rango, condición, celdas y concentración; regla previa a efectos | Estimar Θ, evaluar C̄ o abstenerse de interpretación empírica |
+| ¿El diseño sostiene el contraste? | Edad, sexo/diagnóstico codificados, sitio e identificadores ABIDE I | W=[X,Z], prueba del contraste por espacio fila, condición, celdas, concentración y factor de varianza; regla previa a efectos | Separar estimabilidad, extrapolación y precisión; restricciones de software aparte |
 | ¿Se preserva el punto y se calibra incertidumbre? | Covariables fijas; 68 medidas para calibrar escala/dependencia; verdad generada | E1/H0/H1, control OLS, escenarios y bootstrap completos | Elegir procedimiento para ese objetivo/diseño, sin atribuir biología verdadera a ABIDE |
 | ¿Es útil fuera del desarrollo? | Escenarios y semillas reservados, definidos previamente | Sesgo, cobertura, anchura, fallos y error MC | Recomendar condicionalmente o entregar solo diagnósticos/límites |
 
@@ -41,9 +49,10 @@ proyecto ya tiene fecha límite externa, prevalece y se ajusta el alcance.
 | 11–12 | SD8: síntesis y reproducción | Tablas/figuras, límites, reproducción por otro integrante y borrador metodológico si procede | Revisión conjunta; utilidad demostrada o conclusión negativa/inconclusa explícita |
 
 Cada tarea tendrá un ejecutor temporal para evitar ediciones simultáneas,
-sin dividir la autoridad científica por disciplina. Una PR registra objetivo,
-archivos, comprobaciones, incertidumbres y revisión conjunta. La persona que
-no ejecutó reproduce al menos un lote antes de aceptar resultados finales.
+sin dividir la autoridad científica por disciplina. El registro del entregable
+conserva objetivo, revisión, comprobaciones e incertidumbres. Una persona
+distinta de quien ejecutó reproduce al menos un lote antes de aceptar
+resultados finales.
 
 ## Cómputo en Colab gratuito
 
@@ -85,10 +94,13 @@ posponer sensibilidades opcionales o declarar que no se puede responder.
 No rebajar R/B silenciosamente, borrar fallos ni usar escenarios reservados
 para elegir una regla. La adquisición de cómputo queda fuera del presupuesto.
 
-## Trabajo antes de la aprobación
+## Trabajo antes de la configuración inferencial aprobada
 
 Permitido ahora: compartir el repositorio, reconstruir/verificar fuentes,
 revisar documentos y auditar descriptivamente covariables. Pendiente de G1:
 instalar implementaciones de investigación, ajustar modelos, calibrar el
-generador con ajustes o ejecutar simulaciones. Este turno solo prepara y
-planifica; no inicia SD1 ni SD3–SD8.
+generador con ajustes o ejecutar simulaciones. La revisión del 2026-11-28
+prepara documentos y el plan del MVP; no implementa ni acredita SD1 o SD3–SD8.
+La auditoría descriptiva propuesta no se presenta como regla de calibración
+validada. Una regla predictiva general requerirá variar y reservar diseños,
+además de los escenarios actuales; véase §4 de la propuesta.
