@@ -61,18 +61,17 @@ def read_input(path):
             age = Decimal(age_text) if age_text else None
             if age is not None and (not age.is_finite() or age < 0):
                 raise ValueError("Edad inválida.")
-            n_regions, invalid = int(n_regions), int(invalid)
+            try:
+                n_regions, invalid = int(n_regions), int(invalid)
+            except ValueError:
+                raise ValueError("Entero inválido en banderas.") from None
             if (bilateral != "1" or not 0 <= invalid <= n_regions <= 68
                     or complete != str(int(n_regions == 68))):
                 raise ValueError("Banderas de integridad contradictorias.")
         except ArithmeticError:
             raise ValueError(f"Fila {reader.line_num}: edad inválida.") from None
         except ValueError as error:
-            # int() errors may echo raw input. Keep errors free of individual values.
-            reason = "Entero inválido en banderas." if type(error) is ValueError and (
-                str(error).startswith("invalid literal")
-            ) else str(error)
-            raise ValueError(f"Fila {reader.line_num}: {reason}") from None
+            raise ValueError(f"Fila {reader.line_num}: {error}") from None
         subjects.add(subject)
         files.add(file_id)
         anatomy = "missing" if not qa2 or not qa3 else "ok" if qa2 == qa3 == "OK" else "non_ok"
@@ -97,7 +96,8 @@ def define_cohorts(rows):
     complete = [row for row in rows if row.complete and not row.invalid]
     ages = sorted(row.age for row in complete if row.age is not None)
     bounds = (percentile(ages, 10), percentile(ages, 90)) if ages else None
-    window = [row for row in complete if row.age is not None and bounds[0] <= row.age <= bounds[1]]
+    window = ([row for row in complete if row.age is not None and bounds[0] <= row.age <= bounds[1]]
+              if bounds else [])
     anatomy = [row for row in complete if row.anatomy == "ok"]
     flow = {
         "bilateral": {"included": len(rows)},

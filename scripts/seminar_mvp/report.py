@@ -78,7 +78,8 @@ def write_report(output, summary, support, shares, site_counts):
                             *(show(age) for age in ages), STATUS[audit["status"]],
                             f"{primary['rank']}/{len(audit['columns'])}" if primary else "—",
                             show(primary.get("relative_residual")), show(primary.get("condition")),
-                            show(primary.get("variance_factor")), concentration])
+                            show(primary.get("variance_factor")), concentration,
+                            ", ".join(audit["singleton_sites"]) or "—"])
         for result in audit["diagnostics"]:
             sensitivity.append([LABELS[name], show(result["tolerance"]), result["rank"],
                                 show(result["relative_residual"]),
@@ -143,11 +144,12 @@ sin grupo o edad se detallan en las tablas de salida.</p>
 <h2>Diagnóstico del contraste</h2>
 <p>El diagnóstico usa edad lineal centrada y escalada, interacciones jerárquicas,
 interceptos de sitio y las filas con las cuatro covariables observadas.
-Los pesos de sitio son sus proporciones totales en cada matriz. Las edades a0
+Los pesos de sitio son sus proporciones totales en cada matriz. Los sitios con
+una sola persona se conservan y se señalan en la tabla. Las edades a0
 y a1 son P25 y P75 redondeados a una décima. La ventana y el filtro cambian
 la población, las edades y los pesos.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Diagnóstico principal">
-{table(("Población", "n matriz", "Exclusiones", "a0", "a1", "Estado", "Rango/columnas", "Residuo relativo", "Condición", "Σh²", "Mayor concentración por sitio"), matrix_rows)}
+{table(("Población", "n matriz", "Exclusiones", "a0", "a1", "Estado", "Rango/columnas", "Residuo relativo", "Condición", "Σh²", "Mayor concentración por sitio", "Sitios con una persona"), matrix_rows)}
 </div>
 <p>La estimabilidad verifica que el contraste pertenece al espacio fila de la
 matriz bajo el modelo compartido y la tolerancia especificada. Los bins vacíos
