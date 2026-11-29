@@ -33,7 +33,9 @@ verificada según el plan del MVP. El protocolo inferencial continúa sujeto a
 G1 y a la aprobación conjunta del plan de ejecución.
 
 Camilo autorizó integrar y publicar cambios verificados directamente en
-`main`. La [guía de colaboración](07_COLLABORATION_GUIDE.md) describe el flujo.
+`main` e incluir la revisión del semillero y el plan del MVP en la
+[PR #2](https://github.com/camiloandcu/cortical-contrast-calibration/pull/2).
+La [guía de colaboración](07_COLLABORATION_GUIDE.md) describe el flujo.
 Una aprobación cubre el alcance acordado. Las ramas, las PR y OpenSpec se usan
 cuando aporten a la entrega. Cualquier adopción de Production se documentará
 mediante una decisión explícita.
