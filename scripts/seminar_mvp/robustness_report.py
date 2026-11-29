@@ -141,7 +141,9 @@ body {{font: 16px/1.5 system-ui,sans-serif; max-width: 1150px; margin: auto;
        padding: 1.5rem; color: #172d39; overflow-wrap: anywhere}}
 h1,h2 {{line-height: 1.15}}
 .scroll {{overflow-x: auto}}
-table {{border-collapse: collapse; width: 100%; font-size: .9rem}}
+table {{border-collapse: collapse; width: 100%; min-width: 780px; font-size: .9rem;
+        overflow-wrap: normal}}
+td:not(:last-child), tbody th {{white-space: nowrap}}
 th,td {{border-bottom: 1px solid #afc3d0; padding: .55em; text-align:left; vertical-align: top}}
 thead {{background: #e5f0f4}}
 figure {{margin: 1.5rem 0}} img {{width:100%; height:auto}}
@@ -152,6 +154,7 @@ figcaption {{font-size:.92rem}}
 <p class="decision"><strong>{escape(decision)}</strong></p>
 <p>Auditoría descriptiva de ABIDE I. Cada ventana tiene sus propias edades de contraste
 y población. Al retirar un sitio de una ventana, se mantienen fijas esas dos edades.</p>
+<p>En pantallas estrechas, desplazar las tablas y el mapa hacia los lados.</p>
 {sections}
 {map_html}
 <h2>Cómo leer la ficha</h2>
