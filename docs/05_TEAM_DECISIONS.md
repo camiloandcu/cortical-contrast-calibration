@@ -170,7 +170,9 @@ La configuración candidata está en `5a349d4`. Incorpora la revisión
 independiente de la regla de soporte, los estados de fallo de E1, la
 generación bootstrap, las semillas y el presupuesto acumulado del piloto.
 Pasaron los verificadores del repositorio y los datos y las 15 pruebas
-descriptivas. El equipo debe confirmar estos valores para comenzar SD3.
+descriptivas. El 2026-11-29 Camilo confirmó que el equipo adopta `5a349d4`
+y autorizó iniciar SD3. **G1 cerrado** con `2bf5b6c` y `5a349d4`. Se mantienen
+los controles G3–G5 previos al piloto y la decisión de evaluación en SD5.
 
 | Integrante | Revisión del plan científico | Aprobación del piloto |
 |---|---|---|

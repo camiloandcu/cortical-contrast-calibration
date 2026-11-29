@@ -1,7 +1,7 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Eilen, Camilo y Natalia.
-Foco actual: fijar la configuración ejecutable de G1 tras aprobar el plan.
+Foco actual: SD3, controles de implementación antes del piloto.
 
 ## Estado y autorización actuales
 
@@ -10,7 +10,7 @@ Foco actual: fijar la configuración ejecutable de G1 tras aprobar el plan.
   [soporte](08_SEMINAR_MVP.md) y [robustez por sitio](09_DESIGN_ROBUSTNESS_MVP.md).
 - Eilen, Camilo y Natalia aprobaron G1, el plan `2bf5b6c` y el piloto
   condicionado a los controles, según la [comunicación conjunta](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta).
-  Falta fijar los valores que el plan dejó abiertos antes de comenzar SD3.
+  El equipo adoptó la configuración `5a349d4` y autorizó iniciar SD3.
 - El [plan científico](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#secuencia-y-aceptación)
   ordena los MVP 4–9. La [ficha de G1](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#ficha-de-g1-para-revisión-conjunta)
   reúne las decisiones para aprobar el protocolo y el alcance del piloto.
@@ -20,9 +20,9 @@ Foco actual: fijar la configuración ejecutable de G1 tras aprobar el plan.
   recomienda conservar el contraste corto como sensibilidad metodológica.
 - Los tres MVP descriptivos y el dictamen previo constan en `origin/main`
   desde `0d2d85a`.
-- Siguiente acción. Confirmar la [configuración candidata](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#configuración-candidata-para-cerrar-g1)
-  para comenzar SD3. La reproducción descriptiva por otro integrante sigue
-  pendiente. La evaluación conserva el requisito de congelar R/B en SD5.
+- Siguiente acción. Implementar y verificar los controles de SD3. La
+  reproducción descriptiva por otro integrante sigue pendiente. La evaluación
+  conserva el requisito de congelar R/B en SD5.
 
 ## Modo de entrega
 

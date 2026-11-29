@@ -1,6 +1,6 @@
 # Plan operativo científico — propuesta para revisión conjunta
 
-Estado: **plan aprobado en `2bf5b6c`; configuración ejecutable pendiente**. Complementa el
+Estado: **plan `2bf5b6c` y configuración `5a349d4` aprobados; SD3 autorizado**. Complementa el
 [protocolo](03_REFINED_PROPOSAL.md), sin reemplazar sus fórmulas, escenarios
 o reglas. Los [acuerdos y pendientes](05_TEAM_DECISIONS.md) distinguen decisiones
 comunicadas por Camilo de aprobación conjunta. Las tres personas revisan las decisiones científicas.
@@ -189,7 +189,8 @@ cambio científico al plan revisado vuelve a los tres integrantes.
 
 ### Configuración candidata para cerrar G1
 
-Valores propuestos para los campos que `2bf5b6c` dejó abiertos. El alcance
+Valores aprobados el 2026-11-29 en la revisión `5a349d4` para los campos
+que `2bf5b6c` dejó abiertos. El alcance
 aprobado conserva E1/H0/H1, las 68 regiones en EB, las tres regiones
 principales de §8 y la rama empírica descriptiva.
 
@@ -228,8 +229,8 @@ principales de §8 y la rama empírica descriptiva.
   del proyecto bajo `data/derived/`, excluido de Git. La persistencia y la
   capacidad disponible se verifican antes del piloto.
 
-Antes de SD3, dejar constancia de los valores que el equipo adopte para esta
-configuración. Los límites de cómputo propuestos son topes del piloto. SD5
+El [registro conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta)
+deja constancia de la adopción. Los límites de cómputo son topes del piloto. SD5
 fijará el calendario, coste y alcance efectivo de la evaluación con el
 rendimiento medido. Una instalación o entorno queda identificado con sus
 versiones en SD3, y los controles preceden a cualquier corrida del piloto.
