@@ -52,6 +52,7 @@ def run_design(rows, sites, *, fixed_ages=None):
         "site_count": len(audit["site_counts"]), "status": audit["status"],
         "ages": audit["ages"], "estimable_at_all_tolerances": stable,
         "rank": primary.get("rank"), "columns": len(audit["columns"]),
+        "tolerance_results": audit["diagnostics"],
         "variance_factor": primary.get("variance_factor"),
         "max_site_share": maximum.get("share"), "max_share_site": maximum.get("site"),
         "min_pooled_n": min((record["n"] for record in pooled), default=None),
