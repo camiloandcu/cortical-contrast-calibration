@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter
+from hashlib import file_digest, sha256
 from pathlib import Path
 from sys import path
 
@@ -52,13 +53,18 @@ def compute(output, controls):
     recorded = json.loads(state_file.read_text(encoding="utf-8"))
     state = load_state(output, recorded["configuration"])
     manifest = state["configuration"]
-    from hashlib import file_digest
     with (controls / "summary.json").open("rb") as stream:
         if file_digest(stream, "sha256").hexdigest() != manifest["control_summary_sha256"]:
             raise ValueError("Control directory does not match pilot provenance")
+    control = json.loads((controls / "summary.json").read_text(encoding="utf-8"))
     primary = [manifest["regions"].index(name) for name in REGIONAL_TARGETS]
     with np.load(controls / "local_reference_parameters.npz") as reference:
         sigma = reference["reference_sigma"]
+        factor = reference["reference_factor"]
+    if (sha256(factor.astype("<f8").tobytes()).hexdigest()
+            != control["generator"]["reference_factor_sha256"]
+            or not np.allclose(np.linalg.norm(factor, axis=1), sigma, rtol=1e-12, atol=0)):
+        raise ValueError("Reference factor or regional scales failed integrity check")
     expected = {f"{cell}-{rep:03d}" for cell in PILOT for rep in range(1, REPLICATES + 1)}
     if set(state["tasks"]) != expected:
         raise ValueError("Pilot must contain all 120 studies")
@@ -78,6 +84,9 @@ def compute(output, controls):
                 points = fit["bootstrap_points"]
                 estimate = fit["observed_point"]
                 plugin = fit["bootstrap_plugin_truth"]
+                draws = STABILITY_B[-1] if replicate == 1 else BASE_B
+                if record["requested_B"] != draws or len(codes) != draws or len(points) != draws:
+                    raise ValueError(f"Unexpected bootstrap denominator in {key}")
                 for method, status in zip(METHODS, fit["observed_status"]):
                     conventional[method] += int(np.sum(status != "ok"))
                 for size, counts in by_prefix.items():
