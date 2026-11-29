@@ -1,14 +1,14 @@
 # Plan operativo científico — propuesta para revisión conjunta
 
-Estado: **borrador; no autoriza ejecución científica**. Complementa el
+Estado: **plan aprobado en `2bf5b6c`; configuración ejecutable pendiente**. Complementa el
 [protocolo](03_REFINED_PROPOSAL.md), sin reemplazar sus fórmulas, escenarios
 o reglas. Los [acuerdos y pendientes](05_TEAM_DECISIONS.md) distinguen decisiones
 comunicadas por Camilo de aprobación conjunta. Las tres personas revisan las decisiones científicas.
 
 **Actualización 2026-11-29.** Los MVP 1–3 aportan la evidencia descriptiva
 de SD1. La ficha de G1 de este plan reúne las propuestas que las tres personas
-deben revisar en la misma revisión de Git. El [registro de decisiones](05_TEAM_DECISIONS.md)
-conserva el estado de aprobación.
+recibieron para aprobación en la revisión de Git indicada. El [registro de decisiones](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta)
+conserva la aprobación comunicada y el alcance.
 
 Objetivo operativo: en tres meses producir una evaluación reproducible de
 elegibilidad y calibración del contraste Θ o una conclusión de inviabilidad
@@ -186,6 +186,53 @@ de clasificación explícitos.
 Al cerrar G1, reconciliar la propuesta y este plan en la revisión aprobada.
 Los elementos pendientes de SD3 se verifican antes del piloto, y cualquier
 cambio científico al plan revisado vuelve a los tres integrantes.
+
+### Configuración candidata para cerrar G1
+
+Valores propuestos para los campos que `2bf5b6c` dejó abiertos. El alcance
+aprobado conserva E1/H0/H1, las 68 regiones en EB, las tres regiones
+principales de §8 y la rama empírica descriptiva.
+
+| Campo | Configuración propuesta y comprobación |
+|---|---|
+| Regla de G3 | Auditar los diseños preespecificados sin volver a seleccionar ventanas ni edades. Exigir estimabilidad a `10⁻¹⁰` y reportar sensibilidad a `10⁻⁸/10⁻¹²`. Documentar soporte con ≥5 por celda agrupada extremo/grupo, condición ≤100 en la parametrización del MVP 3 y concentración máxima por sitio ≤0,50. Informar aportes de sitio y marcar el soporte como frágil si una retirada vacía una celda agrupada. Conservar A como escasez y D como sensibilidad metodológica aunque fallen diagnósticos. El mínimo de 4 años sigue aplicando a la decisión histórica del MVP 2. Reportar rango y restricciones de software por separado. |
+| E1 | Inicializar con OLS conjunto en `W`. Alternar mínimos cuadrados con pesos `1/v_j` y varianzas de sitio iguales a la media de los residuos al cuadrado del sitio. Acotar `v_j` entre `10⁻⁴` y `10⁴` veces la media residual cuadrática del ajuste inicial, con tope de 200 iteraciones y cambio máximo de `10⁻⁶` en log-varianzas. Reajustar con los pesos finales. Registrar límites activos, fallo de rango, varianza inicial degenerada y falta de convergencia. Para el intervalo convencional, usar el error estándar GLS con las varianzas de sitio estimadas tratadas como fijas y cuantiles normales. |
+| EB y calibración | Probar en SD3 ComBat paramétrico de localización y escala con EB, misma versión y opciones para H0/H1. Para la calibración de Σ, usar residuos del E1 sobre originales divididos por escalas de sitio relativas. Definir la escala relativa como la raíz de `v_j` normalizada por su media geométrica ponderada por `n_j/N` dentro de cada región. Calcular covarianza muestral y aplicar λ=0,20 hacia su diagonal. Usar la misma receta de residuos en el generador bootstrap, con la media e interceptos estimados por E1. Registrar matrices y escalas y fallar explícitamente ante diagonal degenerada. SD3 verifica la implementación y fija sus versiones antes del piloto. |
+| Escenarios y semillas | Adoptar las 16 celdas principales de la ficha y R01–R02 con λ=0,60 como reserva suplementaria. Usar SHA-256 sobre un arreglo JSON UTF-8 de campos ordenados `[raíz, grupo, réplica externa, réplica interna, componente]`. Proponer las raíces `abide1-g1-control-v1`, `abide1-g1-piloto-v1`, `abide1-g1-evaluacion-v1` y `abide1-g1-reserva-v1`. Usar los 128 bits iniciales en orden de bytes de mayor a menor peso con PCG64. Fijar el orden de sitios, filas y regiones y numerar réplicas desde 1, con índice interno 0 para el estudio externo. Cada par A–D comparte grupo en evaluación y D restringe la réplica de A. Verificar reproducción y ausencia de semillas reutilizadas entre grupos distintos. |
+| Piloto y recursos | `R=30` y `B=99` por A01–A04. Repetir la réplica externa 1 de cada celda con prefijos anidados `B=499/999`. Proponer una tarea a la vez, un hilo de cómputo por tarea, tope de 8 horas CPU y 4 GiB de RAM, con checkpoints locales excluidos de Git y USD 0. Detener al alcanzar un tope y llevar a SD5 una proyección con 25 % de margen para interrupciones. Contabilizar también tiempo de pared y fallos. |
+| Inferencia y precisión | Contabilizar fallos en el denominador operativo y emitir intervalos bootstrap solo con ≥95 % de réplicas internas válidas. Usar intervalos de Wilson bilaterales al 95 % para tasas Monte Carlo y el criterio de contención de §8 para cobertura puntual. Registrar cobertura familiar Bonferroni como métrica secundaria con su intervalo MC. Como tolerancia técnica, proponer cambio ≤`0,05σ_r` por límite del intervalo al pasar de B=499 a 999 en el subconjunto del piloto. El subconjunto orienta la decisión de coste y estabilidad. SD5 fija el B final y la comprobación de estabilidad de evaluación antes de abrir la reserva. |
+
+- Un contraste estimable en W deficiente se registra como tal. La exigencia
+  operativa de rango completo de esta versión de E1 se registra aparte, igual
+  que las restricciones de H0/H1. Un límite activo de varianza se informa
+  como alerta en un ajuste convergente. Falta de convergencia, rango
+  incompatible, varianza inicial degenerada o cálculo no finito invalidan E1.
+- Para bootstrap, generar las 68 regiones de la misma persona como
+  `Y*_{ir}=(Wβ̂)_{ir}+δ̂_{jr} ε*_{ir}`, con interceptos de sitio en W y
+  `ε*_i ~ N(0,Σ̂)` independiente por persona. Usar `Θ̃=l_W'β̂` y las mismas
+  tablas bootstrap entre métodos dentro del diseño. Si la covarianza
+  regularizada no permite una factorización estable, registrar el fallo y
+  revisar la receta en SD3. Cada diseño ajusta su generador bootstrap a
+  sus propias filas.
+- Para la huella de semillas usar JSON compacto sin espacios, decimales
+  enteros y etiquetas ASCII. Usar como grupo el ID de celda, salvo los
+  emparejamientos D01 con A03 y D02 con A04. Usar `site-location` y
+  `site-scale` con ambos índices en 0 para sorteos técnicos fijos por
+  celda, y `outer-error` con índice interno 0 para los residuos externos.
+  Usar `bootstrap-error` con los índices de ambas réplicas y el ID de
+  celda propio para el bootstrap. E01–E02 y R01–R02 usan la raíz de reserva.
+- Aplicar las 8 horas CPU al piloto completo, sumando intentos y
+  reanudaciones, incluidos los prefijos de estabilidad. Registrar las
+  tareas interrumpidas y reanudar solo desde el último checkpoint completo
+  compatible. La propuesta usa disco persistente de la estación de trabajo
+  del proyecto bajo `data/derived/`, excluido de Git. La persistencia y la
+  capacidad disponible se verifican antes del piloto.
+
+Antes de SD3, dejar constancia de los valores que el equipo adopte para esta
+configuración. Los límites de cómputo propuestos son topes del piloto. SD5
+fijará el calendario, coste y alcance efectivo de la evaluación con el
+rendimiento medido. Una instalación o entorno queda identificado con sus
+versiones en SD3, y los controles preceden a cualquier corrida del piloto.
 
 ## Cómputo en Colab gratuito
 

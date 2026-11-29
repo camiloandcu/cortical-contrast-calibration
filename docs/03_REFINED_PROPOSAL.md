@@ -17,9 +17,10 @@ se consulta en [decisiones](05_TEAM_DECISIONS.md).
 conservan objetivo, comparadores y sensibilidad condicionada; proponen auditoría
 de covariables antes de congelar elegibilidad. El [plan operativo](06_SCIENTIFIC_DEVELOPMENT_PLAN.md)
 contempla tres meses y Colab gratuito de tres integrantes, con revisión conjunta.
-No hay aprobación conjunta de G1 ni autorización del piloto; software, reglas,
-precisión y coste finales siguen pendientes. Las secciones siguientes conservan
-la especificación científica propuesta, sin resultados nuevos.
+En esa revisión seguían pendientes la aprobación conjunta, la autorización del
+piloto y la configuración ejecutable. El [registro conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta)
+recoge la aprobación posterior del plan y las condiciones de ejecución. Las
+secciones siguientes conservan la especificación científica propuesta.
 
 **Pregunta principal:** para un contraste de interacción definido antes de examinar efectos y condicionado a las covariables y sitios observados, ¿qué relación existe entre soporte del diseño, especificación de la media y cobertura de los intervalos después de armonizar, incluso cuando las estimaciones puntuales coinciden con un ajuste de una etapa?
 
@@ -239,7 +240,7 @@ No se conoce tiempo/RAM, potencia empírica ni estabilidad del software. La tabl
 | G8: utilidad reservada | Sesgo/cobertura/anchura y evaluación no usada para elegir regla | Conclusión precisa que cambia decisión; si solo equivalencias conocidas/ruido, parar aspiración editorial |
 | G9: rama empírica | Muestra/soporte/QC y contraste viable, sin afirmación anatómica confirmatoria | Θ, C̄ o auditoría según evidencia; no forzar descubrimiento biológico |
 
-**Estado:** G2 tiene la comprobación dirigida de Reynolds completada; las puertas de aprobación, implementación, piloto y validación siguen **pendientes**. La inspección no encontró la misma unidad de evaluación en ese texto/suplemento, pero no demuestra ausencia en toda la literatura ni aumenta las puntuaciones. La [respuesta al comité](review/03_REVISION_RESPONSE.md) identifica qué cambia y qué evidencia falta por objeción.
+**Estado:** G2 tiene la comprobación dirigida de Reynolds completada. El [registro conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta) indica el alcance aprobado y qué configuración falta antes de implementar, ejecutar el piloto y evaluar. La inspección de Reynolds cubre la unidad de evaluación en el texto y suplemento revisados. La [respuesta al comité](review/03_REVISION_RESPONSE.md) identifica qué cambia y qué evidencia falta por objeción.
 
 Entregables de investigación si se aprueba: registro de protocolo/versiones; matriz de covariables/verdades; semillas y escenarios; controles; resultados con fallos/MC; cuaderno reproducible; propuesta de recomendación y sus límites. No se redactan resultados antes de obtenerlos.
 
