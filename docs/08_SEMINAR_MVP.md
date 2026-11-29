@@ -115,6 +115,26 @@ auditoría de covariables conserva sitios unitarios y los señala; no aplica
 automáticamente exclusiones propias de estimar escalas ComBat. Toda regla para
 el protocolo inferencial seguirá su aprobación específica antes de resultados.
 
+### Reglas operativas fijadas antes de generar diagnósticos
+
+- Se comparan tres configuraciones: completas con 68 regiones válidas,
+  completas en la ventana P10–P90 y sensibilidad anatómica de las completas
+  con ambos revisores en `OK` y sin ventana adicional. El flujo parte del
+  derivado bilateral y cubre las exclusiones a partir de ese CSV.
+- Los percentiles interpolan linealmente en la posición `(n − 1)p` de las
+  edades válidas ordenadas. P10–P90 se calcula en las completas con edad
+  válida e incluye ambos extremos sin redondear. P25 y P75 se calculan
+  en las filas de la matriz de cada configuración, con redondeo a una décima
+  y empates al par. El rango común de bins usa las edades válidas del derivado.
+- Las tablas conservan categorías de edad, sexo, diagnóstico y sitio faltantes.
+  La ventana excluye edades faltantes y la matriz exige las cuatro covariables
+  observadas. Se cuantifican las exclusiones y los faltantes por configuración.
+- La edad de la matriz se centra por su media y se escala por su desviación
+  estándar poblacional. Si P25 y P75 coinciden, el contraste es degenerado.
+  Se usa el primer sitio léxico como referencia y los pesos totales de sitio
+  en esas mismas filas. El diagnóstico usa las tres tolerancias de §4. El
+  soporte en los extremos se calcula con las filas de la matriz e incluye ceros.
+
 ## Aceptación y revisión con agentes
 
 | Criterio | Evidencia necesaria al día 3 |
