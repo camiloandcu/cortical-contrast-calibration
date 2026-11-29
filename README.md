@@ -165,6 +165,26 @@ según la plataforma de renderizado. La auditoría describe covariables y
 estimabilidad bajo el modelo compartido. Los intervalos y la calibración
 pertenecen al protocolo inferencial.
 
+## Ejecutar el MVP de robustez
+
+Con el mismo derivado y entorno del [MVP descriptivo](#ejecutar-el-mvp-descriptivo),
+ejecutar desde la raíz del repositorio:
+
+```bash
+python scripts/build_design_robustness.py \
+  --input data/derived/abide1_freesurfer_thickness.csv \
+  --output data/derived/design_robustness
+```
+
+Abrir `data/derived/design_robustness/report.html`. Las tablas separan las
+configuraciones de edad, la retirada de sitios con edades fijas y el soporte
+agrupado por extremo y grupo. En `endpoint_support.csv`, `removed_site` vacío
+identifica la configuración sin retiradas. `summary.json` conserva las
+decisiones por criterio, los resultados por tolerancia y las huellas de los
+archivos. Usar otra ruta de salida para repetir, como en el primer MVP.
+Las reglas de decisión y la evidencia viven en el
+[plan de robustez](docs/09_DESIGN_ROBUSTNESS_MVP.md).
+
 ## Reutilización y atribución
 
 Las referencias y condiciones de terceros se conservan en el índice y la guía
