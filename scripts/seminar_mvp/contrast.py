@@ -9,18 +9,30 @@ from .cohorts import GROUPS, age_bin, percentile
 
 TOLERANCES = (1e-10, 1e-8, 1e-12)
 TERMS = ("intercept", "age", "female", "asd", "age:female", "age:asd", "female:asd", "age:female:asd")
+QUADRATIC_TERMS = ("age2", "age2:female", "age2:asd", "age2:female:asd")
 
 
-def design_row(age, group, site, site_columns, center, scale):
+def design_row(age, group, site, site_columns, center, scale, adjustment=None):
     diagnosis, sex = group
     a, s, d = (float(age) - center) / scale, int(sex == "2"), int(diagnosis == "1")
-    return [1, a, s, d, a * s, a * d, s * d, a * s * d, *(int(site == j) for j in site_columns)]
+    row = [1, a, s, d, a * s, a * d, s * d, a * s * d]
+    if adjustment is not None:
+        intercept, slope = adjustment
+        q = a**2 - intercept - slope * a
+        row.extend([q, q * s, q * d, q * s * d])
+    return [*row, *(int(site == j) for j in site_columns)]
 
 
-def design_and_contrast(rows, ages, center, scale, weights, reference):
+def design_and_contrast(rows, ages, center, scale, weights, reference, *, quadratic=False):
     site_columns = [site for site in weights if site != reference]
+    adjustment = None
+    if quadratic:
+        standardized = (np.array([float(row.age) for row in rows]) - center) / scale
+        linear = np.column_stack((np.ones(len(rows)), standardized))
+        adjustment = np.linalg.lstsq(linear, standardized**2, rcond=None)[0]
     matrix = np.array([
-        design_row(row.age, row.group, row.site, site_columns, center, scale) for row in rows
+        design_row(row.age, row.group, row.site, site_columns, center, scale, adjustment)
+        for row in rows
     ], dtype=float)
 
     def difference_in_differences(age):
@@ -28,12 +40,13 @@ def design_and_contrast(rows, ages, center, scale, weights, reference):
         for site, weight in weights.items():
             for group, sign in zip(GROUPS, (-1, 1, 1, -1)):
                 result += weight * sign * np.array(
-                    design_row(age, group, site, site_columns, center, scale)
+                    design_row(age, group, site, site_columns, center, scale, adjustment)
                 )
         return result
 
     contrast = difference_in_differences(ages[1]) - difference_in_differences(ages[0])
-    return matrix, contrast, [*TERMS, *[f"site:{site}" for site in site_columns]]
+    terms = (*TERMS, *QUADRATIC_TERMS) if quadratic else TERMS
+    return matrix, contrast, [*terms, *[f"site:{site}" for site in site_columns]]
 
 
 def svd_diagnostics(matrix, contrast, tolerances=TOLERANCES):
@@ -108,7 +121,7 @@ def concentration(rows, h):
     ]
 
 
-def audit_cohort(cohort, display_sites, *, fixed_ages=None):
+def audit_cohort(cohort, display_sites, *, fixed_ages=None, quadratic=False):
     rows = [row for row in cohort if not any(row.missing())]
     counts = Counter(row.site for row in rows)
     result = {
@@ -149,7 +162,9 @@ def audit_cohort(cohort, display_sites, *, fixed_ages=None):
     if endpoints[0] == endpoints[1]:
         result["status"] = "degenerate_contrast"
         return result, support, []
-    matrix, contrast, columns = design_and_contrast(rows, endpoints, center, scale, weights, reference)
+    matrix, contrast, columns = design_and_contrast(
+        rows, endpoints, center, scale, weights, reference, quadratic=quadratic,
+    )
     diagnostics, singular_values, h = svd_diagnostics(matrix, contrast)
     result.update(status="estimable" if diagnostics[0]["estimable"] else "not_estimable",
                   columns=columns, contrast=contrast.tolist(), singular_values=singular_values,
