@@ -91,6 +91,104 @@ internos y posibilidad de incorporación. No prometer acceso, colaboración ni
 traslado de resultados entre EEG y MRI. El cierre propuesto solicita orientación
 y una reunión; no supone aceptación.
 
+## Encaje con GNA y NeuroCo al 2026-11-29
+
+Revisión exploratoria de fuentes públicas para orientar una posible
+colaboración. Se consultaron GNA, UdeA, Boston University, ReDLat, PubMed,
+revistas, repositorios de los autores y ClinicalTrials.gov. Las búsquedas
+combinaron «GNA» o «NeuroCo» con «ABIDE», «autismo», «NeuroKids», «PSEN1»,
+«cortical thickness», «EEG», «harmonization», «ReDLat» y «SEREAL». Se
+priorizaron proyectos recientes y antecedentes que cambian una decisión de
+diseño. La búsqueda se limitó a evidencia pública y no identificó un proyecto
+de estos equipos centrado en ABIDE. La cartera interna y la demanda de una
+herramienta siguen sin confirmarse.
+
+- **GNA.** Su línea institucional es estructura, función y alteraciones del
+  sistema nervioso en el ciclo vital. Incluye neurociencia clínica,
+  neurogenética, Neurobanco, neurobiología, neurofisiología y neuroquímica.
+  El programa clínico cubre neurodesarrollo y neurodegeneración, con
+  Alzheimer, demencia frontotemporal, Huntington, Parkinson y CADASIL.
+  [Investigación](https://gna.org.co/investigacion/) ·
+  [Portafolio, §4](https://gna.org.co/wp-content/uploads/2025/07/20250729-Brochure-digital_liviano.pdf)
+- **NeuroCo.** La UdeA lo registra como semillero adscrito a GRUNECO, con
+  líneas de neuroimagen y EEG. Su ficha documenta estadística, conectividad,
+  adquisición, reconstrucción, aprendizaje automático y dispositivos
+  portátiles. Los antecedentes incluyen detección de artefactos y EEG portátil
+  en anestesia. En 2026 se publicaron SOVABIDS, conversor de EEG a BIDS, y un
+  estudio de fiabilidad longitudinal con datos abiertos de adultos sanos.
+  El semillero también figura en el programa ESI+JI 2026.
+  [Ficha UdeA, sección NeuroCo](https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/medicina/investigacion/semilleros/Contenido/asMenuLateral/semilleros-activos) ·
+  [SOVABIDS](https://doi.org/10.21105/joss.10146) ·
+  [Artículo de fiabilidad](https://doi.org/10.1016/j.bspc.2026.109484) ·
+  [Datos de fiabilidad](https://nemar.org/dataset/on007176) ·
+  [Programa ESI+JI, ST15](https://www.udea.edu.co/wps/wcm/connect/udea/a382c50f-0a34-4487-a42a-bb29ba001e31/Stand%2Bde%2BSemilleros%2Bde%2BInvestigaci%C3%B3n.pdf?CVID=pQLLcEu&MOD=AJPERES)
+
+| Línea o proyecto | Evidencia pública y oportunidad de adaptación |
+| --- | --- |
+| NeuroKids | GNA y Boston University describen MRI, pubertad, hormonas y cognición en visitas anuales de una cohorte pediátrica de 7–16 años. Un resumen de octubre de 2026 informa resultados cognitivos y conductuales preliminares. Un informe de soporte por edad, etapa puberal, sexo, grupo y visita ayudaría a escoger un contraste o reforzar una visita. [MAPP Lab](https://sites.bu.edu/mapplab/neurokids/) · [Resumen de congreso](https://academic.oup.com/acn/article/41/Supplement_2/ii42/8875495) |
+| Grosor cortical en Alzheimer autosómico dominante | Fox-Fuller et al. (2021), §§2.1 y 2.4–2.5, analizaron 211 familiares de 9–59 años de dos cohortes con escáneres de 1,5 T y 3 T en el mismo hospital, con FreeSurfer 6.0. Es el antecedente más próximo a la pregunta sobre grosor cortical. Conviene comprobar soporte por cohorte y adquisición antes de ajustar, dado que cohorte y potencia de escáner coincidían. [Estudio cortical](https://doi.org/10.1002/dad2.12233) |
+| ComBat y enriquecimiento de controles de EEG | Jaramillo-Jimenez et al. (2024) compararon variantes de ComBat en EEG de reposo. Henao Isaza et al. (2026), con afiliaciones a NeuroCo, GNA y GRUNECO, combinaron cuatro cohortes con armonización y emparejamiento 2:1, 5:1 y 10:1. UdeA1 y UdeA2 aportaron 79 portadores y 89 controles en total. SRM y CHBMP aportaron otros 69 controles y cero portadores, con equipos distintos. Los autores ya muestran solapamiento en puntaje de propensión. La extensión propuesta comprueba el soporte de un contraste concreto por cohorte y adquisición, antes y después de emparejar. [ComBat](https://pubmed.ncbi.nlm.nih.gov/39369552/) · [PLOS ONE, adquisición y figura 5](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0343722) |
+| EEG portátil de doble tarea | El resumen de 2025 con afiliaciones a GNA, NeuroCo y GRUNECO describe OpenBCI en 37 portadores asintomáticos y 42 no portadores. La extensión sería revisar pares tarea simple/doble tras control de calidad y, si cambia el equipo, comprobar comparabilidad mediante grabaciones puente. [Resumen de congreso](https://doi.org/10.1002/alz70856_103932) |
+| ReDLat2 y COLBOS | ReDLat2 anunció en junio de 2026 una nueva fase regional de demencia y envejecimiento con participación de GNA. Su manual anterior documenta distintos escáneres. COLBOS publicó en 2026 un análisis con difusión, T1, PET y cognición. Se podría auditar qué centros y diagnósticos sostienen una comparación y quién queda al exigir varias modalidades. BrainLat es candidato para una prueba pública, pendiente de verificar los campos y condiciones de la versión elegida. [ReDLat2](https://red-lat.com/redlat2-a-new-era-for-dementia-research-in-latin-america/) · [Manual MRI](https://theunitedconsortium.com/wp-content/uploads/2021/06/2020.10-ReDLat-MRI-Collection-Manual.V2-2021.06.05.pdf) · [COLBOS](https://pmc.ncbi.nlm.nih.gov/articles/PMC13254689/) · [BrainLat](https://doi.org/10.1038/s41597-023-02806-8) |
+| API Colombia, DIAN y seguimiento digital | API Colombia 1 publicó sus resultados en 2026. API Colombia 2 figura en reclutamiento en Medellín, con 240 personas previstas, y el patrocinador anunció la primera asignación aleatoria en octubre de 2026. GNA lista además DIAN-TU, DIAN-OBS, Enroll-HD, SEREAL y GPS Cerebral. El listado institucional por sí solo deja abierta la vigencia de cada proyecto. [API 1](https://www.sciencedirect.com/science/article/pii/S1474442225004260) · [Registro API 2](https://clinicaltrials.gov/study/NCT06996730) · [Actualización de Banner](https://www.bannerhealth.com/newsroom/press-releases/major-alzheimers-prevention-trial-testing-single-and-combo-therapy-assigns-first-participant) · [Proyectos clínicos](https://gna.org.co/neurociencia-clinica/) |
+
+Para EEG portátil ya existe APPLEE, un preprocesador publicado por autores
+del equipo. El informe propuesto usaría el resultado del control de
+calidad para contar cuántas personas conservan ambas tareas en cada grupo
+y equipo. [Código de APPLEE](https://github.com/GNACo/APPLEE)
+
+### Prioridad propuesta
+
+1. **Primer caso compartido.** Anexar al flujo de EEG publicado un informe de
+   edad × sexo × grupo por cohorte y equipo antes y después de emparejar.
+   Separar cantidad de controles de comparaciones dentro de un protocolo.
+   Comenzar con la tabla de adquisición y el suplemento S1. Las tres tablas
+   integradas de neuroHarmonize para el grupo de riesgo incluyen cohorte,
+   identificador, visita, grupo, sexo y edad. Se contaron las filas por
+   `database` y `group` en los libros
+   `S1 File/Data_integration_ic_neuroHarmonize_G1_*to1.xlsx`. Los tres
+   contienen 158 filas de control. Las filas de portadores son 79, 31 y 15
+   para las razones rotuladas 2:1, 5:1 y 10:1, respectivamente. La unidad aquí
+   es la fila. En BIOMARCADORES, las 77 filas de control tienen 17 valores
+   distintos de `participant_id` publicado en cada tabla. Conviene
+   confirmar con los autores qué representan esas etiquetas, las visitas
+   y la correspondencia con las entradas previas al emparejamiento antes
+   de interpretar independencia, retención o particiones de validación.
+   El suplemento permite empezar por los contrastes entre conjuntos ya
+   integrados. OpenNeuro ds007427 v1.0.2 aporta EEG y metadatos, con cohorte
+   o sitio ausentes en la cabecera de la tabla de participantes.
+   [Suplemento S1](https://doi.org/10.1371/journal.pone.0343722.s002) ·
+   [Material derivado](https://zenodo.org/records/18686053) ·
+   [OpenNeuro v1.0.2](https://doi.org/10.18112/openneuro.ds007427.v1.0.2)
+   Como segunda etapa, comparar un referente con solo metadatos frente al
+   EEG, con transformaciones aprendidas en entrenamiento y particiones por
+   persona y cohorte. Una cohorte con solo controles informa el desempeño
+   en esa clase. La discriminación externa requiere ambos grupos. Si se
+   reproduce el procesamiento de señales, fijar la revisión del software y
+   comprobar la pertinencia de las correcciones públicas de octubre y
+   noviembre de 2026 para las variables elegidas.
+   [Cambios del código de EEG](https://github.com/GRUNECO/eeg_harmonization#readme)
+2. **Mejor extensión del trabajo cortical.** Definir con NeuroKids un
+   contraste y auditar personas y visitas por edad, etapa puberal y grupo.
+   Distinguir visitas faltantes de exclusiones por calidad y contar familias
+   si el diseño lo requiere. La estimabilidad y precisión longitudinales
+   requieren un modelo que represente las observaciones repetidas y su
+   dependencia. Se puede diseñar la salida con metadatos sintéticos y
+   ejecutarla localmente sobre datos autorizados cuando exista acuerdo.
+3. **Aplicación futura.** Probar un informe local sobre metadatos BIDS como
+   salida posterior a la conversión. En planificación de adquisición, puede
+   comparar redistribuciones con el mismo número de cupos y mostrar cuáles
+   recuperan soporte para el contraste. Un cálculo de precisión exigiría
+   supuestos explícitos sobre varianza y dependencia. Si cambia un equipo,
+   se puede comparar el valor de adquirir más registros con el de medir a
+   algunas de las mismas personas en los dos equipos. Probar si el informe
+   cambia una decisión verificable antes de ampliar la herramienta.
+
+ABIDE I aporta la demostración reproducible de la auditoría. La transferencia
+propuesta corresponde a las preguntas de diseño descritas en estas fuentes.
+La ejecución en otra cohorte y sus decisiones científicas requieren un
+acuerdo separado. Esta revisión no cambia SD5.
+
 ## Decisión y comprobaciones de esta revisión
 
 Camilo aprobó el alcance documental y el plan de MVP el 2026-11-28. El

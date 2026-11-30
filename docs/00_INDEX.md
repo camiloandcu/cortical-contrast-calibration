@@ -29,6 +29,10 @@ Foco actual: decisión de coste y precisión en SD5 tras el piloto técnico.
 - Siguiente acción. Deliberar en SD5 sobre el B final, el coste efectivo,
   R y el alcance. E01–E02 y R01–R02 siguen reservadas. La reproducción por
   otro integrante sigue pendiente.
+- [Encaje con GNA y NeuroCo](review/05_ADVERSARIAL_REVIEW.md#encaje-con-gna-y-neuroco-al-2026-11-29).
+  La revisión pública identifica el enriquecimiento de controles de EEG como
+  primer caso compartido y NeuroKids como extensión cortical posible.
+  Son propuestas de colaboración pendientes de discutir.
 
 ## Modo de entrega
 
