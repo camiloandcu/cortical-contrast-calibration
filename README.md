@@ -3,13 +3,13 @@
 Investigación metodológica sobre **cuándo puede estimarse una interacción
 edad × sexo × diagnóstico y cuándo sus intervalos están calibrados después
 de armonizar grosor cortical multicéntrico**. Usa simulaciones de verdad
-conocida calibradas al diseño observado de ABIDE I y una sensibilidad empírica
-limitada; no propone un biomarcador ni identifica biología verdadera.
+conocida calibradas al diseño observado de ABIDE I y una auditoría empírica
+descriptiva.
 
-**Estado:** datos auditados y protocolo documentado. Desarrollo científico,
-modelos y simulaciones pendientes de aprobación conjunta. Plazo previsto:
-tres meses; recursos disponibles: Colab gratuito de los tres integrantes,
-sin horas garantizadas ni presupuesto de cómputo de pago.
+**Estado.** Datos auditados, controles de implementación verificados y piloto
+técnico completo. La evaluación depende de la decisión de coste y precisión
+de SD5. El presupuesto de cómputo vigente es USD 0.
+[Evidencia del piloto](docs/06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-del-piloto-y-decisión-de-sd5).
 
 ## Empezar a colaborar
 

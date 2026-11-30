@@ -281,14 +281,13 @@ posponer sensibilidades opcionales o declarar que no se puede responder.
 No rebajar R/B silenciosamente, borrar fallos ni usar escenarios reservados
 para elegir una regla. La adquisición de cómputo queda fuera del presupuesto.
 
-## Trabajo antes de la configuración inferencial aprobada
+## Alcance anterior a la aprobación de G1
 
-Permitido ahora: compartir el repositorio, reconstruir/verificar fuentes,
-revisar documentos y auditar descriptivamente covariables. Pendiente de G1:
-instalar implementaciones de investigación, ajustar modelos, calibrar el
-generador con ajustes o ejecutar simulaciones. El MVP implementa la parte
-descriptiva de SD1; la aceptación conjunta y la decisión de elegibilidad siguen
-pendientes. El [MVP de robustez](09_DESIGN_ROBUSTNESS_MVP.md) aporta a SD1
+Antes de G1 se compartió el repositorio, se verificaron fuentes y se
+auditaron covariables. La instalación de implementaciones de investigación,
+la calibración del generador y las simulaciones empezaron con el alcance
+del [acuerdo conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta).
+El [MVP de robustez](09_DESIGN_ROBUSTNESS_MVP.md) aportó a SD1
 la retirada de sitios con edades fijas y una comparación de ventanas. El
 [MVP de forma de la edad](10_AGE_BASIS_MVP.md) compara bases lineal y
 cuadrática y sustenta la [decisión técnica de G1](05_TEAM_DECISIONS.md#decisión-técnica-de-g1-tras-el-mvp-3).
@@ -332,3 +331,70 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/verify_cortical_benchmark.py \
 `summary.json` identifica la entrada, versiones, código y controles.
 `private_matrices.npz` y `local_reference_parameters.npz` se conservan fuera
 de Git junto con el derivado. Los controles usan la raíz de semillas de SD3.
+
+## Evidencia del piloto y decisión de SD5
+
+El 2026-11-29 se completaron los 120 estudios de A01–A04 y 15.480 sorteos
+bootstrap internos únicos. Cada celda tuvo 30 estudios con prefijo B=99.
+La primera réplica de cada celda incluyó los prefijos B=499 y B=999 en la
+misma serie. Los tres métodos completaron todos los ajustes externos e
+internos en las 68 regiones. Las tres regiones principales alcanzaron el
+mínimo de réplicas válidas en todos los intervalos del piloto. No hubo
+interrupciones y el coste fue USD 0. El proceso consumió **697,2 segundos CPU**,
+con un pico RSS de **280,8 MiB** y 742,8 segundos de pared sumados por tarea.
+La ejecución usó un hilo, la raíz `abide1-g1-piloto-v1` y el código de
+`34aa517`. Las condiciones reservadas permanecen cerradas.
+
+| Estabilidad de límites, B=499 a B=999 | Límites que cambiaron más de `0,05σ_r` | Mayor cambio de límite | Mayor cambio de anchura |
+|---|---:|---:|---:|
+| Puntual | 1 de 108 | `0,0525σ_r` | `0,0633σ_r` |
+| Bonferroni de tres regiones | 7 de 108 | `0,0737σ_r` | `0,1080σ_r` |
+
+El recuento incluye los tres métodos, las tres regiones principales, los
+dos límites y el contraste amplio en A01–A04. A03–A04 aportan además el
+contraste corto para la futura comparación a edades fijas. Los cambios de
+límites y anchuras coinciden entre las variantes básica y de error plug-in
+al ampliar B dentro del mismo estudio. El piloto estableció viabilidad
+técnica local en A observado. La estabilidad según la tolerancia aprobada
+quedó sin demostrar para ese subconjunto, en especial en las colas
+Bonferroni. La cobertura y el sesgo comparativo se deciden con la evaluación.
+
+**Proyección para SD5.** El cociente máximo observado entre CPU del estudio
+y sorteos internos fue 0,06961 s por sorteo, incluidos los ajustes externos
+y la escritura. Aplicando esa tasa a `celdas × R × B` y añadiendo el 25 % de
+margen acordado, con R=1.000 las cuatro celdas observadas de A tomarían unas
+48 h CPU con B=499 y 97 h con B=999. Si las otras celdas costaran lo mismo,
+las 16 principales más las 2 suplementarias tomarían 217 o 435 h CPU,
+respectivamente, antes de los análisis adicionales por base. Con R=2.000
+se duplicarían esos valores. La extrapolación es condicional. En SD5 falta
+justificar las cotas para los diseños y bases fuera del piloto y contrastar
+la carga con la capacidad efectiva del equipo. Como referencia de precisión,
+si la cobertura observada fuera exactamente 0,95, Wilson al 95 % daría
+`[0,9347; 0,9619]` con 1.000 estudios y `[0,9396; 0,9587]` con 2.000.
+Las tasas cerca de los márgenes requieren considerar resultados inconclusos.
+
+**Decisión pendiente de SD5.** Acordar el presupuesto CPU y calendario
+efectivos, la cota por tarea fuera de A observado y la respuesta al criterio
+de estabilidad. Las opciones del plan son comprobar un B mayor en un
+subconjunto técnico preespecificado, acordar un alcance menor que preserve
+los controles y la separación de la reserva, o declarar que la precisión
+requerida no cabe. Congelar R/B y el alcance antes de abrir la evaluación.
+
+Recalcular los denominadores, límites, anchuras y coste desde los
+checkpoints sin generar más sorteos. Ajustar `--controls` a la carpeta de
+control cuya huella consta en el manifiesto del piloto.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/summarize_cortical_pilot.py \
+  --controls data/derived/cortical-controls
+```
+
+La salida `data/derived/cortical-pilot/technical-evidence.json` de la
+ejecución tiene SHA-256
+`62299a95ea89add7b7783e2d69f5c9ef31734aba82df04af7b71e4314fa9cb73`.
+El ejecutor registra configuración y huellas por estudio en `state.json`.
+La CLI `scripts/run_cortical_pilot.py` exige el `summary.json` de control
+con la misma entrada, versiones y código. El bloqueo local y el registro
+CPU son comunes a todo el piloto. Una interrupción capturable contabiliza
+el intento y conserva los checkpoints completos. Después de una caída sin
+registro final, el ejecutor pide reconciliar el consumo antes de reanudar.

@@ -1,7 +1,7 @@
 # Índice de revisión y propuesta
 
 Actualización: **2026-11-29**. Destinatarios: Eilen, Camilo y Natalia.
-Foco actual: evidencia de SD3 y ejecución del piloto técnico de SD4.
+Foco actual: decisión de coste y precisión en SD5 tras el piloto técnico.
 
 ## Estado y autorización actuales
 
@@ -23,9 +23,12 @@ Foco actual: evidencia de SD3 y ejecución del piloto técnico de SD4.
 - Los [controles de SD3](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-de-los-controles-de-sd3)
   verificaron las matrices y el generador. La regla G3 excluye SBL de D por
   tener una sola fila y deja 533 filas en 19 sitios.
-- Siguiente acción. Completar el piloto A01–A04 y deliberar en SD5 sobre
-  coste, estabilidad y precisión de evaluación. La reproducción descriptiva
-  por otro integrante sigue pendiente.
+- El [piloto de SD4](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-del-piloto-y-decisión-de-sd5)
+  completó 120 estudios. La estabilidad de colas entre B=499 y B=999 quedó
+  sin demostrar para la tolerancia aprobada.
+- Siguiente acción. Deliberar en SD5 sobre el B final, el coste efectivo,
+  R y el alcance. E01–E02 y R01–R02 siguen reservadas. La reproducción por
+  otro integrante sigue pendiente.
 
 ## Modo de entrega
 

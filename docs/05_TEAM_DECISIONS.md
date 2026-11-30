@@ -174,21 +174,31 @@ descriptivas. El 2026-11-29 Camilo confirmó que el equipo adopta `5a349d4`
 y autorizó iniciar SD3. **G1 cerrado** con `2bf5b6c` y `5a349d4`. Se mantienen
 los controles G3–G5 previos al piloto y la decisión de evaluación en SD5.
 
-### Controles de SD3
-
-Los [controles G3–G5](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-de-los-controles-de-sd3)
-pasaron con el derivado local. G3 aplica la regla aprobada de lotes unitarios
-en D y registra 533 filas, 19 sitios y pesos `n_j/533`. El mismo conjunto de
-filas genera la referencia y alimenta los tres comparadores dentro de cada
-diseño. G4 y G5 cuentan con revisión técnica independiente. La ejecución
-piloto usa el código de `34aa517` con los controles de la misma entrada,
-implementación y versiones.
-
 | Integrante | Revisión del plan científico | Aprobación del piloto |
 |---|---|---|
 | Eilen | Aprobado según la comunicación conjunta | Aprobado con las condiciones del plan |
 | Camilo | Aprobado en la comunicación conjunta | Aprobado con las condiciones del plan |
 | Natalia | Aprobado según la comunicación conjunta | Aprobado con las condiciones del plan |
+
+### Controles de SD3
+
+Los [controles G3–G5](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-de-los-controles-de-sd3)
+pasaron con el derivado local. G3 aplica la regla aprobada de lotes unitarios
+en D y registra 533 filas, 19 sitios y pesos `n_j/533`. D conserva las
+realizaciones de las filas comunes con A. Los tres comparadores usan las
+mismas filas dentro de cada diseño. G4 y G5 cuentan con revisión técnica
+independiente. El piloto usó el código de `34aa517` con los controles de la misma entrada,
+implementación y versiones.
+
+### Resultado de SD4 y acuerdo pendiente en SD5
+
+El piloto autorizado se completó el 2026-11-29 sin fallos de ajuste ni
+interrupciones. La [evidencia técnica](06_SCIENTIFIC_DEVELOPMENT_PLAN.md#evidencia-del-piloto-y-decisión-de-sd5)
+deja los recuentos por prefijo, la estabilidad de límites y anchuras y la
+proyección condicional de coste. El equipo debe acordar cómo resolver la
+inestabilidad observada de B, cuántas horas CPU están disponibles, el R/B
+final y el alcance que cabe con precisión suficiente. La evaluación y los
+escenarios reservados quedan sujetos a ese acuerdo, conforme al plan.
 
 ## Preparación del repositorio
 

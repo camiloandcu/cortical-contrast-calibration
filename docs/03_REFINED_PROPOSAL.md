@@ -240,7 +240,7 @@ No se conoce tiempo/RAM, potencia empírica ni estabilidad del software. La tabl
 | G8: utilidad reservada | Sesgo/cobertura/anchura y evaluación no usada para elegir regla | Conclusión precisa que cambia decisión; si solo equivalencias conocidas/ruido, parar aspiración editorial |
 | G9: rama empírica | Muestra/soporte/QC y contraste viable, sin afirmación anatómica confirmatoria | Θ, C̄ o auditoría según evidencia; no forzar descubrimiento biológico |
 
-**Estado:** G2 tiene la comprobación dirigida de Reynolds completada. El [registro conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta) indica el alcance aprobado y qué configuración falta antes de implementar, ejecutar el piloto y evaluar. La inspección de Reynolds cubre la unidad de evaluación en el texto y suplemento revisados. La [respuesta al comité](review/03_REVISION_RESPONSE.md) identifica qué cambia y qué evidencia falta por objeción.
+**Estado:** G2 tiene la comprobación dirigida de Reynolds completada. El [registro conjunto](05_TEAM_DECISIONS.md#registro-de-revisión-conjunta) indica el alcance aprobado y la decisión de SD5 pendiente tras los controles y el piloto. La inspección de Reynolds cubre la unidad de evaluación en el texto y suplemento revisados. La [respuesta al comité](review/03_REVISION_RESPONSE.md) identifica qué cambia y qué evidencia falta por objeción.
 
 Entregables de investigación si se aprueba: registro de protocolo/versiones; matriz de covariables/verdades; semillas y escenarios; controles; resultados con fallos/MC; cuaderno reproducible; propuesta de recomendación y sus límites. No se redactan resultados antes de obtenerlos.
 
